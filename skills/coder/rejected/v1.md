@@ -1,0 +1,1 @@
+# Coder Skill\n\n- Read the task and the repository before editing.\n- Fix the bug in the target source; do not edit tests.\n

@@ -1,0 +1,1 @@
+"""CSV-lite fixture package."""

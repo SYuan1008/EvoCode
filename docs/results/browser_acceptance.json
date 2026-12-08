@@ -1,0 +1,233 @@
+{
+  "tool": "Chrome headless CLI",
+  "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "base_url": "http://127.0.0.1:8010",
+  "health": {
+    "ok": true,
+    "service": "evocode-console",
+    "model_calls": 0,
+    "version": "v4-p0"
+  },
+  "run_plan": {
+    "schema": "v4-p1-run-plan-v1",
+    "status": "AUTHORIZATION_REQUIRED_FOR_PAID_RUNS",
+    "real_llm_calls": 0,
+    "authorization_required": true,
+    "web_execution": false,
+    "note": "The web console never exposes a host-shell execution endpoint. Paid runs use the official Canvas or an authorized CLI command.",
+    "options": [
+      {
+        "id": "canvas",
+        "label": "Single Agent \u2014 official Canvas",
+        "kind": "web",
+        "url": "http://127.0.0.1:8000/canvas",
+        "note": "Use the existing Canvas backend at 127.0.0.1:8001; a new paid run needs an explicit authorization."
+      },
+      {
+        "id": "multi",
+        "label": "Multi-Agent \u2014 authorized CLI",
+        "kind": "cli",
+        "command": "python3 scripts/v2_p1_real.py --authorization-file artifacts/v2-p1/authorization.json",
+        "note": "Coder \u2192 Reviewer \u2192 Tester. Fill a new authorization file; no new authorization is granted by this page."
+      },
+      {
+        "id": "fake",
+        "label": "New task path \u2014 Fake Upstream smoke",
+        "kind": "cli",
+        "command": "python3 scripts/v4_p1_fake_task.py",
+        "note": "Real P1A/Docker path with a fake model; zero provider calls. It verifies submit \u2192 tools \u2192 tests \u2192 result\u56de\u4f20."
+      }
+    ],
+    "fake_task": {
+      "schema": "v4-p1-fake-task-v1",
+      "label": "New task path \u2014 Fake Upstream smoke",
+      "tag": "FAKE_UPSTREAM",
+      "task": "warehouse-bugfix",
+      "real_llm_calls": 0,
+      "fake_upstream": true,
+      "model": "openai/fake-coder-good",
+      "tests_before": {
+        "exit_code": 1,
+        "tests": 8,
+        "failures": 0,
+        "errors": 2,
+        "passed": false,
+        "output_tail": "test_above_100_is_rejected (test_pricing.WarehousePricingTests.test_above_100_is_rejected) ... ok\ntest_full_percent_returns_zero (test_pricing.WarehousePricingTests.test_full_percent_returns_zero) ... ERROR\ntest_negative_amount_is_rejected (test_pricing.WarehousePricingTests.test_negative_amount_is_rejected) ... ok\ntest_negative_percent_is_rejected (test_pricing.WarehousePricingTests.test_negative_percent_is_rejected) ... ok\ntest_non_int_is_rejected (test_pricing.WarehousePricingTests.test_non_int_is_rejected) ... ok\ntest_rounding_down (test_pricing.WarehousePricingTests.test_rounding_down) ... ok\ntest_typical_discount (test_pricing.WarehousePricingTests.test_typical_discount) ... ok\ntest_zero_percent_returns_amount (test_pricing.WarehousePricingTests.test_zero_percent_returns_amount) ... ERROR\n\n======================================================================\nERROR: test_full_percent_returns_zero (test_pricing.WarehousePricingTests.test_full_percent_returns_zero)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<repo-root>/.runtime/v4-p1/fake-task/warehouse-bugfix/tests/test_pricing.py\", line 11, in test_full_percent_returns_zero\n    self.assertEqual(apply_discount(1000, 100), 0)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo-root>/.runtime/v4-p1/fake-task/warehouse-bugfix/warehouse/pricing.py\", line 23, in apply_discount\n    p = _validate_percent(percent)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo-root>/.runtime/v4-p1/fake-task/warehouse-bugfix/warehouse/pricing.py\", line 11, in _validate_percent\n    raise ValueError(\"percent must be between 0 and 100\")\nValueError: percent must be between 0 and 100\n\n======================================================================\nERROR: test_zero_percent_returns_amount (test_pricing.WarehousePricingTests.test_zero_percent_returns_amount)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<repo-root>/.runtime/v4-p1/fake-task/warehouse-bugfix/tests/test_pricing.py\", line 8, in test_zero_percent_returns_amount\n    self.assertEqual(apply_discount(1000, 0), 1000)\n                     ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo-root>/.runtime/v4-p1/fake-task/warehouse-bugfix/warehouse/pricing.py\", line 23, in apply_discount\n    p = _validate_percent(percent)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo-root>/.runtime/v4-p1/fake-task/warehouse-bugfix/warehouse/pricing.py\", line 11, in _validate_percent\n    raise ValueError(\"percent must be between 0 and 100\")\nValueError: percent must be between 0 and 100\n\n----------------------------------------------------------------------\nRan 8 tests in 0.002s\n\nFAILED (errors=2)\n"
+      },
+      "status": "finished",
+      "error": "",
+      "key_alias": "v4p1-fake-task",
+      "conversation_id": "273ccf4e-f5da-4873-b76a-38b8248a3a25",
+      "tests_after": {
+        "exit_code": 0,
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "passed": true,
+        "output_tail": "test_above_100_is_rejected (test_pricing.WarehousePricingTests.test_above_100_is_rejected) ... ok\ntest_full_percent_returns_zero (test_pricing.WarehousePricingTests.test_full_percent_returns_zero) ... ok\ntest_negative_amount_is_rejected (test_pricing.WarehousePricingTests.test_negative_amount_is_rejected) ... ok\ntest_negative_percent_is_rejected (test_pricing.WarehousePricingTests.test_negative_percent_is_rejected) ... ok\ntest_non_int_is_rejected (test_pricing.WarehousePricingTests.test_non_int_is_rejected) ... ok\ntest_rounding_down (test_pricing.WarehousePricingTests.test_rounding_down) ... ok\ntest_typical_discount (test_pricing.WarehousePricingTests.test_typical_discount) ... ok\ntest_zero_percent_returns_amount (test_pricing.WarehousePricingTests.test_zero_percent_returns_amount) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.000s\n\nOK\n"
+      },
+      "passed": true,
+      "changed_files": [
+        "warehouse/pricing.py"
+      ],
+      "git_diff": "diff --git a/warehouse/pricing.py b/warehouse/pricing.py\nindex 3f94063..2173b6c 100644\n--- a/warehouse/pricing.py\n+++ b/warehouse/pricing.py\n@@ -7,7 +7,7 @@ def _validate_percent(percent: int) -> int:\n     if isinstance(percent, bool) or not isinstance(percent, int):\n         raise TypeError(\"percent must be an int\")\n     # BUG: the legal boundaries 0 and 100 are rejected.\n-    if not (0 < percent < 100):\n+    if not (0 <= percent <= 100):\n         raise ValueError(\"percent must be between 0 and 100\")\n     return percent\n \n@@ -23,7 +23,7 @@ def apply_discount(amount_cents: int, percent: int) -> int:\n     p = _validate_percent(percent)\n     # BUG: 0% must be a no-op, not a full discount.\n     if p == 0:\n-        return 0\n+        return amount_cents\n     if p == 100:\n         return 0\n     discount = (amount_cents * p) // 100\n",
+      "final_response": "Coder completed the candidate and ran the tests.",
+      "events_count": 16,
+      "usage": {
+        "default": {
+          "model_name": "openai/fake-coder-good",
+          "accumulated_cost": 0.0,
+          "max_budget_per_task": null,
+          "accumulated_token_usage": {
+            "model": "openai/fake-coder-good",
+            "prompt_tokens": 4000,
+            "completion_tokens": 4000,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "reasoning_tokens": 0,
+            "context_window": 0,
+            "per_turn_token": 2000,
+            "response_id": ""
+          },
+          "costs": [],
+          "response_latencies": [],
+          "token_usages": []
+        }
+      },
+      "wall_seconds": 20.75,
+      "key_revocation": true,
+      "post_revoke_models_http": 401,
+      "ok": true
+    }
+  },
+  "health_ok": true,
+  "pages": [
+    {
+      "page": "overview",
+      "url": "http://127.0.0.1:8010/overview",
+      "markers": {
+        "113": true,
+        "One product.": true,
+        "Real API calls": true,
+        "SkillStore": true,
+        "Current skill": true
+      },
+      "dom_bytes": 9073,
+      "secret_hit": false,
+      "screenshot": "artifacts/v4-p1/screenshots/overview.png",
+      "screenshot_bytes": 403380,
+      "ok": true
+    },
+    {
+      "page": "coding",
+      "url": "http://127.0.0.1:8010/coding",
+      "markers": {
+        "273ccf4e-f5da-4873-b76a-38b8248a3a25": true,
+        "New task entry": true,
+        "61,828": true,
+        "8/8": true,
+        "Real single-agent Coding Agent": true,
+        "FAKE_UPSTREAM": true,
+        "Open Agent Canvas": true,
+        "6d62b508-9778-4bfb-a83e-3e4d047f6c98": true
+      },
+      "dom_bytes": 15712,
+      "secret_hit": false,
+      "screenshot": "artifacts/v4-p1/screenshots/coding.png",
+      "screenshot_bytes": 541885,
+      "ok": true
+    },
+    {
+      "page": "workflows",
+      "url": "http://127.0.0.1:8010/workflows",
+      "markers": {
+        "Real Coder": true,
+        "V2-P0 Fake Upstream rework": true,
+        "Reviewer": true,
+        "Coder": true,
+        "Tester": true,
+        "REQUEST_CHANGES": true
+      },
+      "dom_bytes": 17139,
+      "secret_hit": false,
+      "screenshot": "artifacts/v4-p1/screenshots/workflows.png",
+      "screenshot_bytes": 689122,
+      "ok": true
+    },
+    {
+      "page": "evolution",
+      "url": "http://127.0.0.1:8010/evolution",
+      "markers": {
+        "T-B": true,
+        "REJECT_NO_STRICT_IMPROVEMENT": true,
+        "T-A": true,
+        "Real self-evolution.": true,
+        "Candidate v2": true,
+        "DeepSeek raw reflection": true
+      },
+      "dom_bytes": 13639,
+      "secret_hit": false,
+      "screenshot": "artifacts/v4-p1/screenshots/evolution.png",
+      "screenshot_bytes": 448967,
+      "ok": true
+    },
+    {
+      "page": "evaluation",
+      "url": "http://127.0.0.1:8010/evaluation",
+      "markers": {
+        "V2-P0": true,
+        "V3-P2C": true,
+        "V3-P2B": true,
+        "Evaluation, without inflated claims.": true
+      },
+      "dom_bytes": 10936,
+      "secret_hit": false,
+      "screenshot": "artifacts/v4-p1/screenshots/evaluation.png",
+      "screenshot_bytes": 329176,
+      "ok": true
+    },
+    {
+      "page": "evaluation_mock_filter",
+      "url": "http://127.0.0.1:8010/evaluation?filter=MOCK",
+      "markers": {
+        "MOCK": true,
+        "V2_P0": true,
+        "one_row": true
+      },
+      "secret_hit": false,
+      "screenshot": null,
+      "screenshot_bytes": 0,
+      "ok": true
+    },
+    {
+      "page": "evidence_drawer",
+      "url": "http://127.0.0.1:8010/evolution?ev=v3p2c-opt",
+      "markers": {
+        "optimizer": true,
+        "raw_reflection": true
+      },
+      "secret_hit": false,
+      "screenshot": "artifacts/v4-p1/screenshots/evidence.png",
+      "screenshot_bytes": 261578,
+      "ok": true
+    },
+    {
+      "page": "new_task_plan",
+      "url": "http://127.0.0.1:8010/api/run/plan",
+      "markers": {
+        "three_options": true,
+        "auth_required": true,
+        "fake_task_ok": true,
+        "web_execution_false": true
+      },
+      "secret_hit": false,
+      "screenshot": null,
+      "screenshot_bytes": 0,
+      "ok": true
+    }
+  ],
+  "real_llm_calls": 0,
+  "passed": 9,
+  "total": 9,
+  "ok": true
+}

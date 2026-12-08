@@ -1,0 +1,109 @@
+[
+  {
+    "version": 1,
+    "parent_version": 0,
+    "file": "v1.md",
+    "content_hash": "fa1333f17a96b87d",
+    "accepted": false,
+    "rejection_reason": "reject",
+    "created_at": "2026-12-07T09:16:57.530278+00:00",
+    "source_trace_ids": [
+      "v1-p1b-deepseek",
+      "v1-p1c-r1",
+      "v2-p1"
+    ],
+    "training_task_ids": [
+      "train-v1-p1b-deepseek",
+      "train-v1-p1c-r1",
+      "train-v2-p1",
+      "train-v2-multi-agent-review"
+    ],
+    "validation_task_ids": [
+      "val-shopcart",
+      "val-warehouse"
+    ],
+    "test_task_ids": [
+      "test-inventory",
+      "test-orders"
+    ],
+    "validation_score": 0.0,
+    "gate_action": "reject",
+    "skillopt_version": "0.2.0",
+    "staging_dir": "<repo-root>/.skillopt-sleep/staging/20261207-171657"
+  },
+  {
+    "version": 0,
+    "file": "baseline.md",
+    "content_hash": "fa1333f17a96b87d",
+    "accepted": true,
+    "rollback": true,
+    "created_at": "2026-12-07T09:16:57.531430+00:00"
+  },
+  {
+    "version": 1,
+    "parent_version": 0,
+    "file": "v1.md",
+    "content_hash": "6ec359025b1ea36d",
+    "accepted": true,
+    "rejection_reason": "",
+    "created_at": "2026-12-07T09:17:57.669069+00:00",
+    "source_trace_ids": [
+      "v1-p1b-deepseek",
+      "v1-p1c-r1",
+      "v2-p1"
+    ],
+    "training_task_ids": [
+      "train-v1-p1b-deepseek",
+      "train-v1-p1c-r1",
+      "train-v2-p1",
+      "train-v2-multi-agent-review"
+    ],
+    "validation_task_ids": [
+      "val-shopcart",
+      "val-warehouse"
+    ],
+    "test_task_ids": [
+      "test-inventory",
+      "test-orders"
+    ],
+    "validation_score": 1.0,
+    "gate_action": "accept_new_best",
+    "skillopt_version": "0.2.0",
+    "staging_dir": "<repo-root>/.skillopt-sleep/staging/20261207-171757"
+  },
+  {
+    "version": 0,
+    "file": "baseline.md",
+    "content_hash": "1ad2240621bc6590",
+    "accepted": true,
+    "rollback": true,
+    "created_at": "2026-12-07T09:17:57.669976+00:00"
+  },
+  {
+    "version": 1,
+    "file": "v1.md",
+    "content_hash": "6ec359025b1ea36d",
+    "accepted": true,
+    "rollback": true,
+    "created_at": "2026-12-07T09:17:57.670468+00:00"
+  },
+  {
+    "version": 2,
+    "parent_version": 1,
+    "file": "v2.md",
+    "content_hash": "d8b3fce62765d1e1",
+    "accepted": false,
+    "rejection_reason": "REJECT_NO_STRICT_IMPROVEMENT: both v1 and v2 hard/complete 2/2",
+    "created_at": "2026-12-08T07:47:05.340715+00:00",
+    "source": "v3-p2c-real-reflection",
+    "optimizer_model": "evocode-deepseek",
+    "optimizer_calls": 1,
+    "optimizer_cost_usd": 0.0004908,
+    "validation": "scheduler-bugfix",
+    "v1_hard": 2,
+    "v2_hard": 2,
+    "v1_complete": 2,
+    "v2_complete": 2,
+    "candidate_sha256_16": "d8b3fce62765d1e1"
+  }
+]

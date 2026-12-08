@@ -1,0 +1,25 @@
+EvoCode NOTICE
+
+EvoCode original code: MIT (recommended; the owner may choose Apache-2.0).
+Copyright (c) 2026 EvoCode contributors.
+
+EvoCode integrates, but does not vendor, the following upstream projects.
+Their own licenses and copyrights remain in force:
+
+- OpenHands (Agent Canvas, Agent Server, Docker Conversation Runtime)
+  https://github.com/All-Hands-AI/OpenHands
+  License: MIT (verify at the pinned release).
+- LiteLLM (OpenAI-compatible gateway, virtual keys, spend logs)
+  https://github.com/BerriAI/litellm
+  License: MIT (verify at the distributed version).
+- SkillOpt-Sleep (reflection, EditRecord, gate, staging)
+  https://github.com/microsoft/SkillOpt
+  License: MIT (verified in the pinned source).
+- PostgreSQL
+  License: PostgreSQL License.
+- Python
+  License: PSF License.
+
+No OpenHands, LiteLLM or SkillOpt source tree is included in this repository.
+If you redistribute a combined work, preserve the upstream notices and comply
+with their licenses. This notice is not legal advice.

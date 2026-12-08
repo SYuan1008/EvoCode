@@ -1,0 +1,1 @@
+"""Warehouse pricing demo package."""

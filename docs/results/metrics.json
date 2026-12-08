@@ -1,0 +1,162 @@
+{
+  "schema": "v4-p1-metric-reconciliation-v1",
+  "scope": "Console-included real experiments; not all project history.",
+  "rows": [
+    {
+      "id": "v1",
+      "name": "V1-P1C-R1",
+      "calls": 11,
+      "tokens": 61828,
+      "cost": 0.0042934,
+      "source": "artifacts/v1-p1c-r1/model_usage.json"
+    },
+    {
+      "id": "v2-p1",
+      "name": "V2-P1",
+      "calls": 21,
+      "tokens": 155257,
+      "cost": 0.0092683,
+      "source": "artifacts/v2-p1/model_usage.json"
+    },
+    {
+      "id": "v3-p1b",
+      "name": "V3-P1B",
+      "calls": 33,
+      "tokens": 238776,
+      "cost": 0.01123463,
+      "source": "artifacts/v3-p1b/cost_summary.json"
+    },
+    {
+      "id": "v3-p2b",
+      "name": "V3-P2B",
+      "calls": 24,
+      "tokens": 246269,
+      "cost": 0.01315827,
+      "source": "artifacts/v3-p2b/run_manifest.json"
+    },
+    {
+      "id": "v3-p2c",
+      "name": "V3-P2C",
+      "calls": 24,
+      "tokens": 202300,
+      "cost": 0.01291042,
+      "source": "artifacts/v3-p2c/run_manifest.json"
+    }
+  ],
+  "totals": {
+    "calls": 113,
+    "tokens": 904430,
+    "cost_usd": 0.05086502
+  },
+  "p2c": {
+    "arms": {
+      "v1": {
+        "calls": 13,
+        "tokens": 117381,
+        "cost_usd": 0.00735429
+      },
+      "v2": {
+        "calls": 10,
+        "tokens": 83862,
+        "cost_usd": 0.00506532
+      },
+      "change": {
+        "calls_pct": -23.1,
+        "tokens_pct": -28.6,
+        "cost_pct": -31.1
+      }
+    },
+    "optimizer": {
+      "schema": "v3-p2c-optimizer-usage-v1",
+      "status": "EXECUTED",
+      "calls": 1,
+      "cost_usd": 0.0004908,
+      "prompt_tokens": 864,
+      "completion_tokens": 193,
+      "key_revoked": true,
+      "post_revoke_http": 401
+    },
+    "source": "artifacts/v3-p2c/"
+  },
+  "by_role": {
+    "v1_single_agent": {
+      "coder": 11
+    },
+    "v2_p1": {
+      "coder": 9,
+      "reviewer": 4,
+      "tester": 8
+    },
+    "v3_p1b": {
+      "coder": 33
+    },
+    "v3_p2b": {
+      "coder": 24
+    },
+    "v3_p2c": {
+      "optimizer": 1,
+      "coder": 23,
+      "v1_coder": 13,
+      "v2_coder": 10
+    }
+  },
+  "fake_upstream": [
+    {
+      "id": "v2-p0",
+      "real_calls": 0,
+      "note": "Fake Upstream rework"
+    },
+    {
+      "id": "v3-p0",
+      "real_calls": 0,
+      "note": "MockBackend gate/rollback"
+    },
+    {
+      "id": "v3-p2a",
+      "real_calls": 0,
+      "note": "official backend fake endpoint"
+    },
+    {
+      "id": "v4-p1-fake-task",
+      "real_calls": 0,
+      "note": "real P1A/Docker + Fake Upstream new-task path"
+    }
+  ],
+  "hard_complete": {
+    "v1": {
+      "hard": "8/8 tests",
+      "complete": true
+    },
+    "v2_p1": {
+      "hard": true,
+      "complete": true
+    },
+    "v3_p1b": {
+      "hard": "2/2 each arm",
+      "complete": "6/6 finished"
+    },
+    "v3_p2b": {
+      "hard": "2/2",
+      "complete": "0/2"
+    },
+    "v3_p2c_v1": {
+      "hard": "2/2",
+      "complete": "2/2"
+    },
+    "v3_p2c_v2": {
+      "hard": "2/2",
+      "complete": "2/2"
+    }
+  },
+  "caveats": [
+    "113 calls is the console-included real scope, not necessarily all history.",
+    "V3-P2C is one task, two runs per arm; the efficiency change is not a proven generalization.",
+    "V1 and V2 used different tasks; do not compare their success rates as a multi-agent effect.",
+    "Fake Upstream / MockBackend calls are not capability results.",
+    "Mechanism PASS (real reflection/validation/rejection) is distinct from capability improvement."
+  ],
+  "checks": {
+    "totals_match": true,
+    "p2c_percentages_match": true
+  }
+}

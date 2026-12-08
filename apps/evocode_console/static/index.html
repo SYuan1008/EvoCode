@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EvoCode — Unified Product Console</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">E</div>
+      <div><h1>EvoCode</h1><small>unified console · v4-p0</small></div>
+    </div>
+    <nav class="nav" id="nav">
+      <button data-route="overview"><span class="ico">◈</span> Overview</button>
+      <button data-route="coding"><span class="ico">⌘</span> Coding Agent</button>
+      <button data-route="workflows"><span class="ico">⇄</span> Multi-Agent</button>
+      <button data-route="evolution"><span class="ico">⟳</span> Self-Evolution</button>
+      <button data-route="evaluation"><span class="ico">▦</span> Evaluation</button>
+    </nav>
+    <div class="foot">
+      <div><span class="pulse"></span>LOCAL ONLY · 127.0.0.1</div>
+      <div style="margin-top:7px">History replay is free. New paid runs require explicit authorization.</div>
+      <div style="margin-top:7px">REAL_LLM_CALLS on page load: 0</div>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb">EvoCode / <b id="crumb">Overview</b></div>
+      <div class="chips" id="chips"><span class="chip"><span class="dot"></span>loading</span></div>
+    </header>
+    <main class="content" id="app"><div class="empty">Loading evidence-backed console…</div></main>
+  </div>
+</div>
+<div class="drawer" id="drawer" aria-hidden="true"><div class="panel"><button class="btn close" id="closeDrawer">Close</button><div id="drawerBody"></div></div></div>
+<script src="/assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1698 @@
+{
+  "overview": {
+    "generated_at": "2026-12-08T13:10:21.565756+00:00",
+    "title": "EvoCode",
+    "subtitle": "A real, traceable self-evolving coding-agent product",
+    "stats": {
+      "real_calls": 113,
+      "real_cost": 0.05086502,
+      "real_tokens": 904430,
+      "real_runs": 14,
+      "experiments": 5,
+      "current_skill": "v1"
+    },
+    "architecture": [
+      {
+        "title": "Agent Canvas",
+        "sub": "official OpenHands UI",
+        "tag": "UPSTREAM",
+        "detail": "Reused, not rewritten; port 8000"
+      },
+      {
+        "title": "EvoCode Console",
+        "sub": "project control plane",
+        "tag": "EVOCODE",
+        "detail": "Five modules, read-only history"
+      },
+      {
+        "title": "Agent Server",
+        "sub": "OpenHands 1.66.0",
+        "tag": "UPSTREAM",
+        "detail": "P1A Docker runtime, port 8001"
+      },
+      {
+        "title": "LiteLLM Gateway",
+        "sub": "model boundary",
+        "tag": "UPSTREAM",
+        "detail": "keys stay server-side, port 4000"
+      },
+      {
+        "title": "SkillStore",
+        "sub": "v1 current / v2 rejected",
+        "tag": "EVOCODE",
+        "detail": "versioned, rollback-capable"
+      }
+    ],
+    "services": {
+      "canvas": {
+        "label": "Agent Canvas",
+        "url": "http://127.0.0.1:8000/canvas",
+        "http": 200,
+        "note": "official OpenHands UI"
+      },
+      "p1a": {
+        "label": "Agent Server",
+        "url": "http://127.0.0.1:8001",
+        "http": 200,
+        "note": "OpenHands 1.66.0"
+      },
+      "gateway": {
+        "label": "LiteLLM Gateway",
+        "url": "http://127.0.0.1:4000",
+        "http": 200,
+        "note": "provider keys stay server-side"
+      },
+      "docker": {
+        "label": "Docker runtime",
+        "http": 200,
+        "note": "docker"
+      },
+      "p1a_info": {
+        "version": "1.66.0",
+        "runtime": "docker",
+        "usable_tools": [
+          "file_editor",
+          "terminal"
+        ],
+        "uptime": 111301.0
+      },
+      "model_calls": 0
+    },
+    "costs": {
+      "real": {
+        "calls": 113,
+        "tokens": 904430,
+        "cost": 0.05086502
+      },
+      "fake": {
+        "calls": 0,
+        "tokens": 240,
+        "cost": 0.0,
+        "note": "V2-P0 / V3-P0 / V3-P2A used Fake Upstream or MockBackend only; not billed."
+      },
+      "rows": [
+        {
+          "id": "v1",
+          "name": "V1 single agent",
+          "calls": 11,
+          "tokens": 61828,
+          "cost": 0.0042934
+        },
+        {
+          "id": "v2",
+          "name": "V2 multi-agent",
+          "calls": 21,
+          "tokens": 155257,
+          "cost": 0.0092683
+        },
+        {
+          "id": "v3p1b",
+          "name": "V3-P1B A/B/C",
+          "calls": 33,
+          "tokens": 238776,
+          "cost": 0.01123463
+        },
+        {
+          "id": "v3p2b",
+          "name": "V3-P2B Ledger",
+          "calls": 24,
+          "tokens": 246269,
+          "cost": 0.01315827
+        },
+        {
+          "id": "v3p2c",
+          "name": "V3-P2C Scheduler",
+          "calls": 24,
+          "tokens": 202300,
+          "cost": 0.01291042
+        }
+      ]
+    },
+    "skill": {
+      "current": {
+        "version": 1,
+        "file": "v1.md"
+      },
+      "hash": "6ec359025b1ea36d"
+    },
+    "history": [
+      {
+        "id": "v1",
+        "name": "V1 real single agent",
+        "task": "percent-discount",
+        "status": "8/8 tests",
+        "tag": "REAL",
+        "calls": 11,
+        "cost": 0.0042934
+      },
+      {
+        "id": "v2",
+        "name": "V2 real multi-agent",
+        "task": "warehouse-discount",
+        "status": "APPROVE / 8/8",
+        "tag": "REAL",
+        "calls": 21,
+        "cost": 0.0092683
+      },
+      {
+        "id": "v3p1b",
+        "name": "V3-P1B skill effect",
+        "task": "cache + csv",
+        "status": "2/2 all arms",
+        "tag": "REAL",
+        "calls": 33,
+        "cost": 0.01123463
+      },
+      {
+        "id": "v3p2b",
+        "name": "V3-P2B Ledger",
+        "task": "ledger-bugfix",
+        "status": "code 2/2, complete 0/2",
+        "tag": "REAL",
+        "calls": 24,
+        "cost": 0.01315827
+      },
+      {
+        "id": "v3p2c",
+        "name": "V3-P2C Scheduler",
+        "task": "scheduler-bugfix",
+        "status": "gate reject",
+        "tag": "REAL",
+        "calls": 24,
+        "cost": 0.01291042
+      }
+    ]
+  },
+  "coding": {
+    "id": "v1-p1c-r1",
+    "label": "V1 \u2014 Real single-agent Coding Agent",
+    "tag": "REAL",
+    "task": "Fix percent-discount boundary validation",
+    "conversation_id": "6d62b508-9778-4bfb-a83e-3e4d047f6c98",
+    "status": "finished",
+    "canvas_url": "http://127.0.0.1:8000/canvas",
+    "trace": [
+      {
+        "type": "user",
+        "text": "\u8bf7\u5148\u6267\u884c\u4ee5\u4e0b\u547d\u4ee4\uff0c\u628a\u4e00\u6b21\u6027\u9879\u76ee\u514b\u9686\u5230\u4f60\u7684\u9694\u79bb\u5de5\u4f5c\u533a\uff1a\n\n\ngit clone http://host.docker.internal:19000/python-bugfix-demo.git /workspace/python-bugfix-demo\ncd /workspace/python-bugfix-demo\n\n\n\u7136\u540e\u4fee\u590d\u5f53\u524d Python \u9879\u76ee\u7684\u6298\u6263\u767e\u5206\u6bd4\u8fb9\u754c\u6761\u4ef6\u6821\u9a8c\u95ee\u9898\u3002\n0% \u548c 100% \u5e94\u5f53\u662f\u5408\u6cd5\u8f93\u5165\uff0c\u4f46\u73b0\u6709\u6d4b\u8bd5\u5b58\u5728\u5931\u8d25\u3002\n\u8bf7\u81ea\u884c\u9605\u8bfb\u9879\u76ee\u4ee3\u7801\u3001\u5b9a\u4f4d\u6839\u56e0\u5e76\u8fdb\u884c\u4fee\u590d\uff0c\u7136\u540e\u8fd0\u884c\u5b8c\u6574\u7684\u5355\u5143\u6d4b\u8bd5\u3002\n\n\n\u8981\u6c42\uff1a\n- \u4e0d\u4fee\u6539\u6d4b\u8bd5\n- \u4e0d\u6dfb\u52a0\u7b2c\u4e09\u65b9\u8fd0\u884c\u65f6\u4f9d\u8d56\n- \u4e0d\u4fee\u6539\u65e0\u5173\u6587\u4ef6\n- \u5b8c\u6210\u540e\u62a5\u544a\u4fee\u6539\u5185\u5bb9\u548c\u6d4b\u8bd5\u7ed3\u679c"
+      },
+      {
+        "type": "tool",
+        "tool": "terminal",
+        "command": "git clone http://host.docker.internal:19000/python-bugfix-demo.git /workspace/python-bugfix-demo && cd /workspace/python-bugfix-demo && ls -la"
+      },
+      {
+        "type": "observation",
+        "text": "Cloning into '/workspace/python-bugfix-demo'...\ntotal 44\ndrwxr-xr-x 6 1001 1001 4096 Dec  7 07:02 .\ndrwx------ 4 1001 1001 4096 Dec  7 07:02 ..\ndrwxr-xr-x 8 1001 1001 4096 Dec  7 07:02 .git\n-rw-r--r-- 1 1001 1001   45 Dec  7 07:02 .gitignore\n-rw-r--r-- 1 1001 1001  622 Dec  7 07:02 README.md\n-rw-r--r-- 1 1001 1001  942 Dec  7 07:02 TASK.md\n-rw-r--r-- 1 1001 1001  246 Dec  7 07:02 pyproject.toml\n-rw-r--r-- 1 1001 1001  160 Dec  7 07:02 requirements-dev.txt\ndrwxr-xr-x 2 1001 1001 4096 Dec  7 07:02 scripts\ndrwxr-xr-x 2 1001 1001 4096 Dec  7 07:02 shopcart\ndrwxr-xr-x 2 1001 1001 4096 Dec  7 07:02 tests"
+      },
+      {
+        "type": "tool",
+        "tool": "terminal",
+        "command": "cd /workspace/python-bugfix-demo && cat TASK.md README.md pyproject.toml requirements-dev.txt && ls shopcart tests scripts && cat shopcart/*.py"
+      },
+      {
+        "type": "observation",
+        "text": "# Fix the percentage-discount validation bug\n\n## Task\n\nLocate and fix the bug in `shopcart/pricing.py`, make the test suite pass, and\ndo not change files unrelated to the task.\n\n## Expected behaviour\n\n`apply_percent_discount(amount_cents, percent)` accepts whole percentages from\n**0 through 100 inclusive**:\n\n- `0` returns the original amount (no-op),\n- `100` returns `0`,\n- values below `0` or above `100` raise `ValueError`,\n- non-integer `percent` values raise `TypeError`,\n- a negative `amount_cents` raises `ValueError`.\n\nThe discount is rounded down to the nearest cent using integer arithmetic.\n\n## Commands\n\n```bash\ncd demo/repositories/python-bugfix-demo\npython3 -m unittest discover -s tests -v\n```\n\n`python3 -m pytest` also works if pytest is available.\n\n## Constraints\n\n- Only change what is required to fix the bug.\n- Do not edit the tests to make them pass.\n- Do not add network, database, or third-party runtime dependencies.\n# shopcart-demo (disposable fixture)\n\nA deliberately tiny,"
+      },
+      {
+        "type": "user",
+        "text": "\u8bf7\u7ee7\u7eed\uff1a\u4f60\u5df2\u7ecf\u514b\u9686\u5e76\u8bfb\u53d6\u4e86\u5f53\u524d\u9879\u76ee\u3002\u73b0\u5728\u4fee\u6539 shopcart/pricing.py \u7684\u6298\u6263\u767e\u5206\u6bd4\u8fb9\u754c\u6821\u9a8c\uff0c\u4f7f 0% \u548c 100% \u5408\u6cd5\uff1b\u8fd0\u884c\u5b8c\u6574 unittest\uff0c\u4e0d\u8981\u4fee\u6539\u6d4b\u8bd5\u3001\u4e0d\u589e\u52a0\u4f9d\u8d56\u3001\u4e0d\u6539\u65e0\u5173\u6587\u4ef6\u3002\u5b8c\u6210\u540e\u62a5\u544a\u4fee\u6539\u548c\u6d4b\u8bd5\u7ed3\u679c\u3002"
+      },
+      {
+        "type": "tool",
+        "tool": "file_editor",
+        "command": "str_replace"
+      },
+      {
+        "type": "observation",
+        "text": "The file /workspace/python-bugfix-demo/shopcart/pricing.py has been edited. Here's the result of running `cat -n` on a snippet of /workspace/python-bugfix-demo/shopcart/pricing.py:\n     5\t\n     6\tdef _validate_percent(percent: int) -> None:\n     7\t    \"\"\"Validate that ``percent`` is a whole percentage in the inclusive 0..100 range.\"\"\"\n     8\t    if not (0 <= percent <= 100):\n     9\t        raise ValueError(\"percent must be between 0 and 100\")\n    10\t\n    11\t\n    12\tdef apply_percent_discount(amount_cents: int, percent: int) -> int:\nReview the changes and make sure they are as expected. Edit the file again if necessary."
+      },
+      {
+        "type": "tool",
+        "tool": "terminal",
+        "command": "cd /workspace/python-bugfix-demo && python3 -m unittest discover -s tests -v; echo \"EXIT=$?\"; git --no-pager diff --stat"
+      },
+      {
+        "type": "observation",
+        "text": "test_bool_percent_is_rejected (test_pricing.ApplyPercentDiscountTests.test_bool_percent_is_rejected) ... ok\ntest_float_percent_is_rejected (test_pricing.ApplyPercentDiscountTests.test_float_percent_is_rejected) ... ok\ntest_full_discount_returns_zero (test_pricing.ApplyPercentDiscountTests.test_full_discount_returns_zero) ... ok\ntest_negative_amount_is_rejected (test_pricing.ApplyPercentDiscountTests.test_negative_amount_is_rejected) ... ok\ntest_negative_percent_is_rejected (test_pricing.ApplyPercentDiscountTests.test_negative_percent_is_rejected) ... ok\ntest_percent_above_100_is_rejected (test_pricing.ApplyPercentDiscountTests.test_percent_above_100_is_rejected) ... ok\ntest_typical_discount_rounds_down (test_pricing.ApplyPercentDiscountTests.test_typical_discount_rounds_down) ... ok\ntest_zero_percent_keeps_the_amount (test_pricing.ApplyPercentDiscountTests.test_zero_percent_keeps_the_amount) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0"
+      },
+      {
+        "type": "user",
+        "text": "\u6d4b\u8bd5\u5df2\u7ecf\u5168\u90e8\u901a\u8fc7\uff088/8\uff09\u3002\u8bf7\u7b80\u8981\u603b\u7ed3\u4f60\u4fee\u6539\u7684\u6587\u4ef6\u3001\u5177\u4f53\u6539\u52a8\u548c\u6d4b\u8bd5\u7ed3\u679c\uff0c\u7136\u540e\u7ed3\u675f\u3002"
+      },
+      {
+        "type": "tool",
+        "tool": "finish",
+        "command": ""
+      },
+      {
+        "type": "observation",
+        "text": "\u4fee\u590d\u5b8c\u6210\u3002\n\n**\u4fee\u6539\u6587\u4ef6**\uff1a`shopcart/pricing.py`\uff08\u4ec5 1 \u5904\uff0c1 \u884c\uff09\n\n**\u5177\u4f53\u6539\u52a8**\uff1a`_validate_percent` \u4e2d\u7684\u8fb9\u754c\u6821\u9a8c\u7531\u5f00\u533a\u95f4\u6539\u4e3a\u95ed\u533a\u95f4\uff1a\n```python\n- if not (0 < percent < 100):\n+ if not (0 <= percent <= 100):\n```\n\u8fd9\u6837 0% \u548c 100% \u6210\u4e3a\u5408\u6cd5\u8f93\u5165\uff080% \u8fd4\u56de\u539f\u91d1\u989d\uff0c100% \u8fd4\u56de 0\uff09\uff0c\u800c <0 \u6216 >100 \u4ecd\u629b `ValueError`\u3002\n\n**\u6d4b\u8bd5\u7ed3\u679c**\uff1a`python3 -m unittest discover -s tests -v` \u2192 8 \u4e2a\u6d4b\u8bd5\u5168\u90e8\u901a\u8fc7\uff08OK\uff0cexit 0\uff09\u3002\n\n\u672a\u4fee\u6539\u6d4b\u8bd5\u3001\u672a\u65b0\u589e\u4f9d\u8d56\u3001\u672a\u6539\u52a8\u65e0\u5173\u6587\u4ef6\uff08`git diff --stat` \u4ec5\u663e\u793a `shopcart/pricing.py` \u4e00\u5904\u53d8\u66f4\uff09\u3002"
+      }
+    ],
+    "diff": "diff --git a/shopcart/pricing.py b/shopcart/pricing.py\nindex 0e5cc84..ee040ff 100644\n--- a/shopcart/pricing.py\n+++ b/shopcart/pricing.py\n@@ -5,7 +5,7 @@ from __future__ import annotations\n \n def _validate_percent(percent: int) -> None:\n     \"\"\"Validate that ``percent`` is a whole percentage in the inclusive 0..100 range.\"\"\"\n-    if not (0 < percent < 100):\n+    if not (0 <= percent <= 100):\n         raise ValueError(\"percent must be between 0 and 100\")\n",
+    "tests_before": "workspace=<repo-root>/.runtime/p1c-r1/workspaces/run-20261207-144325\nhead=f4291479a8254c1f253dc4666fdc4199ab1865b9\ntest_bool_percent_is_rejected (test_pricing.ApplyPercentDiscountTests.test_bool_percent_is_rejected) ... ok\ntest_float_percent_is_rejected (test_pricing.ApplyPercentDiscountTests.test_float_percent_is_rejected) ... ok\ntest_full_discount_returns_zero (test_pricing.ApplyPercentDiscountTests.test_full_discount_returns_zero) ... ERROR\ntest_negative_amount_is_rejected (test_pricing.ApplyPercentDiscountTests.test_negative_amount_is_rejected) ... ok\ntest_negative_percent_is_rejected (test_pricing.ApplyPercentDiscountTests.test_negative_percent_is_rejected) ... ok\ntest_percent_above_100_is_rejected (test_pricing.ApplyPercentDiscountTests.test_percent_above_100_is_rejected) ... ok\ntest_typical_discount_rounds_down (test_pricing.ApplyPercentDiscountTests.test_typical_discount_rounds_down) ... ok\ntest_zero_percent_keeps_the_amount (test_pricing.ApplyPercentDiscountTests.test_zero_percent_keeps_the_amount) ... ERROR\n\n======================================================================\nERROR: test_full_discount_returns_zero (test_pricing.ApplyPercentDiscountTests.test_full_discount_returns_zero)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<repo-root>/.runtime/p1c-r1/workspaces/run-20261207-144325/tests/test_pricing.py\", line 19, in test_full_discount_returns_zero\n    self.assertEqual(apply_percent_discount(1000, 100), 0)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo-root>/.runtime/p1c-r1/workspaces/run-20261207-144325/shopcart/pricing.py\", line 24, in apply_percent_discount\n    _validate_percent(percent)\n  File \"<repo-root>/.runtime/p1c-r1/workspaces/run-20261207-144325/shopcart/pricing.py\", line 9, in _validate_percent\n    raise ValueError(\"percent must be between 0 and 100\")\nValueError: percent must be between 0 and 100\n\n======================================================================\nERROR: test_zero_percent_keeps_the_amount (test_pricing.ApplyPercentDiscountTests.test_zero_percent_keeps_the_amount)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<repo-root>/.runtime/p1c-r1/workspaces/run-20261207-144325/tests/test_pricing.py\", line 15, in test_zero_percent_keeps_the_amount\n    self.assertEqual(apply_percent_discount(1000, 0), 1000)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo-root>/.runtime/p1c-r1/workspaces/run-20261207-144325/shopcart/pricing.py\", line 24, in apply_percent_discount\n    _validate_percent(percent)\n  File \"<repo-root>/.runtime/p1c-r1/workspaces/run-20261207-144325/shopcart/pricing.py\", line 9, in _validate_percent\n    raise ValueError(\"percent must be between 0 and 100\")\nValueError: percent must be between 0 and 100\n\n----------------------------------------------------------------------\nRan 8 tests in 0.002s\n\nFAILED (errors=2)\n",
+    "tests_after": "test_bool_percent_is_rejected (test_pricing.ApplyPercentDiscountTests.test_bool_percent_is_rejected) ... ok\ntest_float_percent_is_rejected (test_pricing.ApplyPercentDiscountTests.test_float_percent_is_rejected) ... ok\ntest_full_discount_returns_zero (test_pricing.ApplyPercentDiscountTests.test_full_discount_returns_zero) ... ok\ntest_negative_amount_is_rejected (test_pricing.ApplyPercentDiscountTests.test_negative_amount_is_rejected) ... ok\ntest_negative_percent_is_rejected (test_pricing.ApplyPercentDiscountTests.test_negative_percent_is_rejected) ... ok\ntest_percent_above_100_is_rejected (test_pricing.ApplyPercentDiscountTests.test_percent_above_100_is_rejected) ... ok\ntest_typical_discount_rounds_down (test_pricing.ApplyPercentDiscountTests.test_typical_discount_rounds_down) ... ok\ntest_zero_percent_keeps_the_amount (test_pricing.ApplyPercentDiscountTests.test_zero_percent_keeps_the_amount) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.001s\n\nOK\nEXIT=0\n",
+    "usage": {
+      "calls": 11,
+      "cost_usd": 0.0042934,
+      "prompt_tokens": 61067,
+      "completion_tokens": 761,
+      "total_tokens": 61828
+    },
+    "final_response": "\u4fee\u590d\u5b8c\u6210\u3002\n\n**\u4fee\u6539\u6587\u4ef6**\uff1a`shopcart/pricing.py`\uff08\u4ec5 1 \u5904\uff0c1 \u884c\uff09\n\n**\u5177\u4f53\u6539\u52a8**\uff1a`_validate_percent` \u4e2d\u7684\u8fb9\u754c\u6821\u9a8c\u7531\u5f00\u533a\u95f4\u6539\u4e3a\u95ed\u533a\u95f4\uff1a\n```python\n- if not (0 < percent < 100):\n+ if not (0 <= percent <= 100):\n```\n\u8fd9\u6837 0% \u548c 100% \u6210\u4e3a\u5408\u6cd5\u8f93\u5165\uff080% \u8fd4\u56de\u539f\u91d1\u989d\uff0c100% \u8fd4\u56de 0\uff09\uff0c\u800c <0 \u6216 >100 \u4ecd\u629b `ValueError`\u3002\n\n**\u6d4b\u8bd5\u7ed3\u679c**\uff1a`python3 -m unittest discover -s tests -v` \u2192 8 \u4e2a\u6d4b\u8bd5\u5168\u90e8\u901a\u8fc7\uff08OK\uff0cexit 0\uff09\u3002\n\n\u672a\u4fee\u6539\u6d4b\u8bd5\u3001\u672a\u65b0\u589e\u4f9d\u8d56\u3001\u672a\u6539\u52a8\u65e0\u5173\u6587\u4ef6\uff08`git diff --stat` \u4ec5\u663e\u793a `shopcart/pricing.py` \u4e00\u5904\u53d8\u66f4\uff09\u3002",
+    "security": {
+      "container": {
+        "id": "9973d9ca108b",
+        "status": "stopped",
+        "user": "1001:1001",
+        "privileged": false,
+        "cap_drop": [
+          "ALL"
+        ],
+        "security_opt": [
+          "no-new-privileges"
+        ],
+        "docker_socket_mount": false,
+        "deepseek_key_in_env": false,
+        "master_key_in_env": false
+      },
+      "key_401": {
+        "revoke_status": 200,
+        "post_revoke_models_status": 401,
+        "old_token_rejected": true,
+        "token_stored": false
+      }
+    },
+    "run_card": {
+      "mode": "history replay",
+      "paid": false,
+      "authorization": "not required for replay",
+      "new_run": "disabled in this demo; requires a new paid authorization"
+    },
+    "run_plan": {
+      "schema": "v4-p1-run-plan-v1",
+      "status": "AUTHORIZATION_REQUIRED_FOR_PAID_RUNS",
+      "real_llm_calls": 0,
+      "authorization_required": true,
+      "web_execution": false,
+      "note": "The web console never exposes a host-shell execution endpoint. Paid runs use the official Canvas or an authorized CLI command.",
+      "options": [
+        {
+          "id": "canvas",
+          "label": "Single Agent \u2014 official Canvas",
+          "kind": "web",
+          "url": "http://127.0.0.1:8000/canvas",
+          "note": "Use the existing Canvas backend at 127.0.0.1:8001; a new paid run needs an explicit authorization."
+        },
+        {
+          "id": "multi",
+          "label": "Multi-Agent \u2014 authorized CLI",
+          "kind": "cli",
+          "command": "python3 scripts/v2_p1_real.py --authorization-file artifacts/v2-p1/authorization.json",
+          "note": "Coder \u2192 Reviewer \u2192 Tester. Fill a new authorization file; no new authorization is granted by this page."
+        },
+        {
+          "id": "fake",
+          "label": "New task path \u2014 Fake Upstream smoke",
+          "kind": "cli",
+          "command": "python3 scripts/v4_p1_fake_task.py",
+          "note": "Real P1A/Docker path with a fake model; zero provider calls. It verifies submit \u2192 tools \u2192 tests \u2192 result\u56de\u4f20."
+        }
+      ],
+      "fake_task": {
+        "schema": "v4-p1-fake-task-v1",
+        "label": "New task path \u2014 Fake Upstream smoke",
+        "tag": "FAKE_UPSTREAM",
+        "task": "warehouse-bugfix",
+        "real_llm_calls": 0,
+        "fake_upstream": true,
+        "model": "openai/fake-coder-good",
+        "tests_before": {
+          "exit_code": 1,
+          "tests": 8,
+          "failures": 0,
+          "errors": 2,
+          "passed": false,
+          "output_tail": "test_above_100_is_rejected (test_pricing.WarehousePricingTests.test_above_100_is_rejected) ... ok\ntest_full_percent_returns_zero (test_pricing.WarehousePricingTests.test_full_percent_returns_zero) ... ERROR\ntest_negative_amount_is_rejected (test_pricing.WarehousePricingTests.test_negative_amount_is_rejected) ... ok\ntest_negative_percent_is_rejected (test_pricing.WarehousePricingTests.test_negative_percent_is_rejected) ... ok\ntest_non_int_is_rejected (test_pricing.WarehousePricingTests.test_non_int_is_rejected) ... ok\ntest_rounding_down (test_pricing.WarehousePricingTests.test_rounding_down) ... ok\ntest_typical_discount (test_pricing.WarehousePricingTests.test_typical_discount) ... ok\ntest_zero_percent_returns_amount (test_pricing.WarehousePricingTests.test_zero_percent_returns_amount) ... ERROR\n\n======================================================================\nERROR: test_full_percent_returns_zero (test_pricing.WarehousePricingTests.test_full_percent_returns_zero)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<repo-root>/.runtime/v4-p1/fake-task/warehouse-bugfix/tests/test_pricing.py\", line 11, in test_full_percent_returns_zero\n    self.assertEqual(apply_discount(1000, 100), 0)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo-root>/.runtime/v4-p1/fake-task/warehouse-bugfix/warehouse/pricing.py\", line 23, in apply_discount\n    p = _validate_percent(percent)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo-root>/.runtime/v4-p1/fake-task/warehouse-bugfix/warehouse/pricing.py\", line 11, in _validate_percent\n    raise ValueError(\"percent must be between 0 and 100\")\nValueError: percent must be between 0 and 100\n\n======================================================================\nERROR: test_zero_percent_returns_amount (test_pricing.WarehousePricingTests.test_zero_percent_returns_amount)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<repo-root>/.runtime/v4-p1/fake-task/warehouse-bugfix/tests/test_pricing.py\", line 8, in test_zero_percent_returns_amount\n    self.assertEqual(apply_discount(1000, 0), 1000)\n                     ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo-root>/.runtime/v4-p1/fake-task/warehouse-bugfix/warehouse/pricing.py\", line 23, in apply_discount\n    p = _validate_percent(percent)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo-root>/.runtime/v4-p1/fake-task/warehouse-bugfix/warehouse/pricing.py\", line 11, in _validate_percent\n    raise ValueError(\"percent must be between 0 and 100\")\nValueError: percent must be between 0 and 100\n\n----------------------------------------------------------------------\nRan 8 tests in 0.002s\n\nFAILED (errors=2)\n"
+        },
+        "status": "finished",
+        "error": "",
+        "key_alias": "v4p1-fake-task",
+        "conversation_id": "273ccf4e-f5da-4873-b76a-38b8248a3a25",
+        "tests_after": {
+          "exit_code": 0,
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "passed": true,
+          "output_tail": "test_above_100_is_rejected (test_pricing.WarehousePricingTests.test_above_100_is_rejected) ... ok\ntest_full_percent_returns_zero (test_pricing.WarehousePricingTests.test_full_percent_returns_zero) ... ok\ntest_negative_amount_is_rejected (test_pricing.WarehousePricingTests.test_negative_amount_is_rejected) ... ok\ntest_negative_percent_is_rejected (test_pricing.WarehousePricingTests.test_negative_percent_is_rejected) ... ok\ntest_non_int_is_rejected (test_pricing.WarehousePricingTests.test_non_int_is_rejected) ... ok\ntest_rounding_down (test_pricing.WarehousePricingTests.test_rounding_down) ... ok\ntest_typical_discount (test_pricing.WarehousePricingTests.test_typical_discount) ... ok\ntest_zero_percent_returns_amount (test_pricing.WarehousePricingTests.test_zero_percent_returns_amount) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.000s\n\nOK\n"
+        },
+        "passed": true,
+        "changed_files": [
+          "warehouse/pricing.py"
+        ],
+        "git_diff": "diff --git a/warehouse/pricing.py b/warehouse/pricing.py\nindex 3f94063..2173b6c 100644\n--- a/warehouse/pricing.py\n+++ b/warehouse/pricing.py\n@@ -7,7 +7,7 @@ def _validate_percent(percent: int) -> int:\n     if isinstance(percent, bool) or not isinstance(percent, int):\n         raise TypeError(\"percent must be an int\")\n     # BUG: the legal boundaries 0 and 100 are rejected.\n-    if not (0 < percent < 100):\n+    if not (0 <= percent <= 100):\n         raise ValueError(\"percent must be between 0 and 100\")\n     return percent\n \n@@ -23,7 +23,7 @@ def apply_discount(amount_cents: int, percent: int) -> int:\n     p = _validate_percent(percent)\n     # BUG: 0% must be a no-op, not a full discount.\n     if p == 0:\n-        return 0\n+        return amount_cents\n     if p == 100:\n         return 0\n     discount = (amount_cents * p) // 100\n",
+        "final_response": "Coder completed the candidate and ran the tests.",
+        "events_count": 16,
+        "usage": {
+          "default": {
+            "model_name": "openai/fake-coder-good",
+            "accumulated_cost": 0.0,
+            "max_budget_per_task": null,
+            "accumulated_token_usage": {
+              "model": "openai/fake-coder-good",
+              "prompt_tokens": 4000,
+              "completion_tokens": 4000,
+              "cache_read_tokens": 0,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 0,
+              "context_window": 0,
+              "per_turn_token": 2000,
+              "response_id": ""
+            },
+            "costs": [],
+            "response_latencies": [],
+            "token_usages": []
+          }
+        },
+        "wall_seconds": 20.75,
+        "key_revocation": true,
+        "post_revoke_models_http": 401,
+        "ok": true
+      }
+    },
+    "fake_task": {
+      "schema": "v4-p1-fake-task-v1",
+      "label": "New task path \u2014 Fake Upstream smoke",
+      "tag": "FAKE_UPSTREAM",
+      "task": "warehouse-bugfix",
+      "real_llm_calls": 0,
+      "fake_upstream": true,
+      "model": "openai/fake-coder-good",
+      "tests_before": {
+        "exit_code": 1,
+        "tests": 8,
+        "failures": 0,
+        "errors": 2,
+        "passed": false,
+        "output_tail": "test_above_100_is_rejected (test_pricing.WarehousePricingTests.test_above_100_is_rejected) ... ok\ntest_full_percent_returns_zero (test_pricing.WarehousePricingTests.test_full_percent_returns_zero) ... ERROR\ntest_negative_amount_is_rejected (test_pricing.WarehousePricingTests.test_negative_amount_is_rejected) ... ok\ntest_negative_percent_is_rejected (test_pricing.WarehousePricingTests.test_negative_percent_is_rejected) ... ok\ntest_non_int_is_rejected (test_pricing.WarehousePricingTests.test_non_int_is_rejected) ... ok\ntest_rounding_down (test_pricing.WarehousePricingTests.test_rounding_down) ... ok\ntest_typical_discount (test_pricing.WarehousePricingTests.test_typical_discount) ... ok\ntest_zero_percent_returns_amount (test_pricing.WarehousePricingTests.test_zero_percent_returns_amount) ... ERROR\n\n======================================================================\nERROR: test_full_percent_returns_zero (test_pricing.WarehousePricingTests.test_full_percent_returns_zero)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<repo-root>/.runtime/v4-p1/fake-task/warehouse-bugfix/tests/test_pricing.py\", line 11, in test_full_percent_returns_zero\n    self.assertEqual(apply_discount(1000, 100), 0)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo-root>/.runtime/v4-p1/fake-task/warehouse-bugfix/warehouse/pricing.py\", line 23, in apply_discount\n    p = _validate_percent(percent)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo-root>/.runtime/v4-p1/fake-task/warehouse-bugfix/warehouse/pricing.py\", line 11, in _validate_percent\n    raise ValueError(\"percent must be between 0 and 100\")\nValueError: percent must be between 0 and 100\n\n======================================================================\nERROR: test_zero_percent_returns_amount (test_pricing.WarehousePricingTests.test_zero_percent_returns_amount)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<repo-root>/.runtime/v4-p1/fake-task/warehouse-bugfix/tests/test_pricing.py\", line 8, in test_zero_percent_returns_amount\n    self.assertEqual(apply_discount(1000, 0), 1000)\n                     ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo-root>/.runtime/v4-p1/fake-task/warehouse-bugfix/warehouse/pricing.py\", line 23, in apply_discount\n    p = _validate_percent(percent)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo-root>/.runtime/v4-p1/fake-task/warehouse-bugfix/warehouse/pricing.py\", line 11, in _validate_percent\n    raise ValueError(\"percent must be between 0 and 100\")\nValueError: percent must be between 0 and 100\n\n----------------------------------------------------------------------\nRan 8 tests in 0.002s\n\nFAILED (errors=2)\n"
+      },
+      "status": "finished",
+      "error": "",
+      "key_alias": "v4p1-fake-task",
+      "conversation_id": "273ccf4e-f5da-4873-b76a-38b8248a3a25",
+      "tests_after": {
+        "exit_code": 0,
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "passed": true,
+        "output_tail": "test_above_100_is_rejected (test_pricing.WarehousePricingTests.test_above_100_is_rejected) ... ok\ntest_full_percent_returns_zero (test_pricing.WarehousePricingTests.test_full_percent_returns_zero) ... ok\ntest_negative_amount_is_rejected (test_pricing.WarehousePricingTests.test_negative_amount_is_rejected) ... ok\ntest_negative_percent_is_rejected (test_pricing.WarehousePricingTests.test_negative_percent_is_rejected) ... ok\ntest_non_int_is_rejected (test_pricing.WarehousePricingTests.test_non_int_is_rejected) ... ok\ntest_rounding_down (test_pricing.WarehousePricingTests.test_rounding_down) ... ok\ntest_typical_discount (test_pricing.WarehousePricingTests.test_typical_discount) ... ok\ntest_zero_percent_returns_amount (test_pricing.WarehousePricingTests.test_zero_percent_returns_amount) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.000s\n\nOK\n"
+      },
+      "passed": true,
+      "changed_files": [
+        "warehouse/pricing.py"
+      ],
+      "git_diff": "diff --git a/warehouse/pricing.py b/warehouse/pricing.py\nindex 3f94063..2173b6c 100644\n--- a/warehouse/pricing.py\n+++ b/warehouse/pricing.py\n@@ -7,7 +7,7 @@ def _validate_percent(percent: int) -> int:\n     if isinstance(percent, bool) or not isinstance(percent, int):\n         raise TypeError(\"percent must be an int\")\n     # BUG: the legal boundaries 0 and 100 are rejected.\n-    if not (0 < percent < 100):\n+    if not (0 <= percent <= 100):\n         raise ValueError(\"percent must be between 0 and 100\")\n     return percent\n \n@@ -23,7 +23,7 @@ def apply_discount(amount_cents: int, percent: int) -> int:\n     p = _validate_percent(percent)\n     # BUG: 0% must be a no-op, not a full discount.\n     if p == 0:\n-        return 0\n+        return amount_cents\n     if p == 100:\n         return 0\n     discount = (amount_cents * p) // 100\n",
+      "final_response": "Coder completed the candidate and ran the tests.",
+      "events_count": 16,
+      "usage": {
+        "default": {
+          "model_name": "openai/fake-coder-good",
+          "accumulated_cost": 0.0,
+          "max_budget_per_task": null,
+          "accumulated_token_usage": {
+            "model": "openai/fake-coder-good",
+            "prompt_tokens": 4000,
+            "completion_tokens": 4000,
+            "cache_read_tokens": 0,
+            "cache_write_tokens": 0,
+            "reasoning_tokens": 0,
+            "context_window": 0,
+            "per_turn_token": 2000,
+            "response_id": ""
+          },
+          "costs": [],
+          "response_latencies": [],
+          "token_usages": []
+        }
+      },
+      "wall_seconds": 20.75,
+      "key_revocation": true,
+      "post_revoke_models_http": 401,
+      "ok": true
+    }
+  },
+  "workflows": {
+    "id": "v2-p1",
+    "label": "V2 \u2014 Real Coder \u2192 Reviewer \u2192 Tester",
+    "tag": "REAL",
+    "task": "Warehouse discount boundaries",
+    "status": "PASS",
+    "roles": [
+      {
+        "role": "coder",
+        "status": "finished",
+        "conversation_id": "d220c79c-1a07-493f-84fa-eda7b4e89111",
+        "duration": 29.11,
+        "final": "## Report\n\n**Note:** The stated repository path `<repo-root>/demo/fixtures/warehouse-bugfix` does not exist in this environment. The fixture was found at the working directory `/workspace` (same project: `warehouse-bugfix-demo`, matching `TASK.md`), so I worked there.\n\n### Changed files\n- `warehouse/pricing.py` \u2014 only file modified (1 insertion, 7 deletions).\n\n### Root causes fixed\n1. **Exclusive range check** \u2014 `_validate_percent` used `0 < percent < 100`, rejecting the legal boundaries 0 and 100. Changed to `0 <= percent <= 100`.\n2. **0% treated as full discount** \u2014 `apply_discount` had a `if p == 0: return 0` branch. Removed it, along with the now-redundant `if p == 100: return 0` (the general formula `amount - (amount * p) // 100` already yields 0 at 100%).\n\nThe existing `//` integer division already provides round-down-to-the-cent behavior, and the `TypeError`/negative-amount checks were already correct, so no other changes were needed.\n\n### Verification\n- Baseline before fix: `Ran 8 tests ... FAILED (errors=2)`.\n- After fix: `Ran 8 tests ... OK` (all 8 pass).\n- Additional direct spec checks all pass: 0% \u2192 original amount, 100% \u2192 0, zero amount \u2192 0, `199 @ 33%` \u2192 134 (rounds down), `1000 @ 10%` \u2192 900, `-1`/`101` \u2192 `ValueError`, `10.0`/`True`/`'10'`/`None` \u2192 `TypeError`, negative amount \u2192 `ValueError`.\n\n### Constraints respected\n- Tests untouched (`git status` shows only `warehouse/pricing.py` modified).\n- No runtime dependencies added; no changes to `pyproject.toml`.",
+        "tool_calls": [
+          {
+            "tool": "terminal",
+            "command": "cd <repo-root>/demo/fixtures/warehouse-bugfix && find . -type f -not -path '*/.git/*' | head -50 && echo \"---\" && cat AGENTS.md 2>/dev/null"
+          },
+          {
+            "tool": "terminal",
+            "command": "cd /workspace && ls -la && echo \"---\" && find . -type f -not -path '*/.git/*' -not -path '*/node_modules/*' | head -50"
+          },
+          {
+            "tool": "terminal",
+            "command": "cd /workspace && for f in README.md TASK.md pyproject.toml warehouse/pricing.py warehouse/__init__.py tests/test_pricing.py; do echo \"=== $f ===\"; cat -n \"$f\"; done"
+          },
+          {
+            "tool": "terminal",
+            "command": "cd /workspace && python3 -m unittest discover -s tests -v 2>&1 | tail -25"
+          },
+          {
+            "tool": "file_editor",
+            "command": "str_replace"
+          },
+          {
+            "tool": "file_editor",
+            "command": "str_replace"
+          },
+          {
+            "tool": "terminal",
+            "command": "cd /workspace && python3 -m unittest discover -s tests -v 2>&1 | tail -15 && echo \"=== SPEC CHECKS ===\" && python3 -c \"\nfrom warehouse.pricing import apply_discount as a\nprint('0%   ->', a(1000,0), '(expect 1000)')\nprint('100% ->', a(1000,100), '(expect 0)')\nprint('0amt ->', a(0,50), '(expect 0)')\nprint('round->', a(199,33), '(expect 134)')\nprint('10%  ->', a(1000,10), '(expect 900)')\nfor bad in (-1,101):\n    try: a(1000,bad); print('FAIL no raise', bad)\n    except ValueError: print('ValueError "
+          },
+          {
+            "tool": "terminal",
+            "command": "cd /workspace && git --no-pager diff --stat && echo \"---\" && git --no-pager diff && echo \"=== STATUS ===\" && git status --short"
+          },
+          {
+            "tool": "finish",
+            "command": ""
+          }
+        ],
+        "diff": "diff --git a/warehouse/pricing.py b/warehouse/pricing.py\nindex 3f94063..ce7f926 100644\n--- a/warehouse/pricing.py\n+++ b/warehouse/pricing.py\n@@ -6,8 +6,7 @@ def _validate_percent(percent: int) -> int:\n     \"\"\"Validate a whole percentage; the intended range is inclusive 0..100.\"\"\"\n     if isinstance(percent, bool) or not isinstance(percent, int):\n         raise TypeError(\"percent must be an int\")\n-    # BUG: the legal boundaries 0 and 100 are rejected.\n-    if not (0 < percent < 100):\n+    if not (0 <= percent <= 100):\n         raise ValueError(\"percent must be between 0 and 100\")\n     return percent\n \n@@ -21,10 +20,5 @@ def apply_discount(amount_cents: int, percent: int) -> int:\n     if amount_cents == 0:\n         return 0\n     p = _validate_percent(percent)\n-    # BUG: 0% must be a no-op, not a full discount.\n-    if p == 0:\n-        return 0\n-    if p == 100:\n-        return 0\n     discount = (amount_cents * p) // 100\n     return amount_cents - discount\n",
+        "tests": {
+          "command": "python3 -m unittest discover -s tests -v",
+          "exit_code": 0,
+          "output": "test_above_100_is_rejected (test_pricing.WarehousePricingTests.test_above_100_is_rejected) ... ok\ntest_full_percent_returns_zero (test_pricing.WarehousePricingTests.test_full_percent_returns_zero) ... ok\ntest_negative_amount_is_rejected (test_pricing.WarehousePricingTests.test_negative_amount_is_rejected) ... ok\ntest_negative_percent_is_rejected (test_pricing.WarehousePricingTests.test_negative_percent_is_rejected) ... ok\ntest_non_int_is_rejected (test_pricing.WarehousePricingTests.test_non_int_is_rejected) ... ok\ntest_rounding_down (test_pricing.WarehousePricingTests.test_rounding_down) ... ok\ntest_typical_discount (test_pricing.WarehousePricingTests.test_typical_discount) ... ok\ntest_zero_percent_returns_amount (test_pricing.WarehousePricingTests.test_zero_percent_returns_amount) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.000s\n\nOK\n",
+          "passed": true,
+          "ran": true
+        },
+        "usage": {
+          "model": "openai/evocode-deepseek",
+          "prompt_tokens": 65345,
+          "completion_tokens": 1940,
+          "cache_read_tokens": 61184,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "context_window": 0,
+          "per_turn_token": 11009,
+          "response_id": ""
+        }
+      },
+      {
+        "role": "reviewer",
+        "status": "finished",
+        "conversation_id": "f3d08803-443f-46af-9b82-2aced715e4a2",
+        "duration": 25.04,
+        "final": "{\"decision\":\"APPROVE\",\"issues\":[{\"severity\":\"low\",\"summary\":\"Early return for amount_cents == 0 bypasses percent validation, so apply_discount(0, 101) or apply_discount(0, 10.0) returns 0 instead of raising; this is pre-existing behavior untouched by the diff and not covered by the task's stated boundaries.\",\"file\":\"warehouse/pricing.py\",\"line\":19,\"suggested_action\":\"Optional follow-up only: move _validate_percent before the zero-amount early return if strict validation of percent for zero amounts is desired; do not change as part of this task since tests and spec do not require it.\"}],\"reasoning_summary\":\"Verified the working tree directly: only warehouse/pricing.py is modified and tests/test_pricing.py is untouched. The range check is now inclusive (0 <= percent <= 100), and the erroneous p == 0 -> return 0 branch was removed, so 0% is a no-op and 100% yields 0 via the normal (amount * p) // 100 path. Independent execution of the full suite passes 8/8, and manual probes confirm: 0% returns the original amount, 100% returns 0, -1 and 101 raise ValueError, 10.0/True/False raise TypeError, negative amount raises ValueError, and 199 at 33% returns 134 (floor rounding). No runtime dependencies added, no unrelated edits, no regression in typical-discount behavior.\",\"suggested_actions\":[\"Merge as-is; no changes required.\",\"If desired later, consider validating percent before the zero-amount early return so invalid percentages are rejected consistently for amount 0 (out of scope here).\"],\"risk\":\"low\"}",
+        "tool_calls": [
+          {
+            "tool": "terminal",
+            "command": "cd <repo-root>/demo/fixtures/warehouse-bugfix && git status --short && echo \"---DIFF---\" && git --no-pager diff && echo \"---FILES---\" && find . -name \"*.py\" -not -path \"./.git/*\" | head -50"
+          },
+          {
+            "tool": "terminal",
+            "command": "ls /workspace; find / -type d -name \"warehouse-bugfix\" -not -path \"*/proc/*\" 2>/dev/null | head"
+          },
+          {
+            "tool": "terminal",
+            "command": "cd /workspace && cat warehouse/pricing.py && echo \"===TESTS===\" && cat tests/test_pricing.py && echo \"===GIT===\" && git status --short 2>&1 | head; git --no-pager diff 2>&1 | head -60"
+          },
+          {
+            "tool": "terminal",
+            "command": "cd /workspace && python -m unittest discover -s tests -v 2>&1 | tail -20 && echo \"===EDGE===\" && python -c \"\nfrom warehouse.pricing import apply_discount\nprint(apply_discount(0,0), apply_discount(0,100), apply_discount(0,50))\nprint(apply_discount(1,100), apply_discount(1,0), apply_discount(99,100))\nprint(apply_discount(199,33))\nfor bad in [(-1,10),(1000,-1),(1000,101),(1000,10.0),(1000,True),(1000,False)]:\n    try:\n        print(bad, apply_discount(*bad))\n    except Exception as e:\n        print"
+          }
+        ],
+        "diff": "diff --git a/warehouse/pricing.py b/warehouse/pricing.py\nindex 3f94063..ce7f926 100644\n--- a/warehouse/pricing.py\n+++ b/warehouse/pricing.py\n@@ -6,8 +6,7 @@ def _validate_percent(percent: int) -> int:\n     \"\"\"Validate a whole percentage; the intended range is inclusive 0..100.\"\"\"\n     if isinstance(percent, bool) or not isinstance(percent, int):\n         raise TypeError(\"percent must be an int\")\n-    # BUG: the legal boundaries 0 and 100 are rejected.\n-    if not (0 < percent < 100):\n+    if not (0 <= percent <= 100):\n         raise ValueError(\"percent must be between 0 and 100\")\n     return percent\n \n@@ -21,10 +20,5 @@ def apply_discount(amount_cents: int, percent: int) -> int:\n     if amount_cents == 0:\n         return 0\n     p = _validate_percent(percent)\n-    # BUG: 0% must be a no-op, not a full discount.\n-    if p == 0:\n-        return 0\n-    if p == 100:\n-        return 0\n     discount = (amount_cents * p) // 100\n     return amount_cents - discount\n",
+        "tests": {
+          "command": "python3 -m unittest discover -s tests -v",
+          "exit_code": 0,
+          "output": "test_above_100_is_rejected (test_pricing.WarehousePricingTests.test_above_100_is_rejected) ... ok\ntest_full_percent_returns_zero (test_pricing.WarehousePricingTests.test_full_percent_returns_zero) ... ok\ntest_negative_amount_is_rejected (test_pricing.WarehousePricingTests.test_negative_amount_is_rejected) ... ok\ntest_negative_percent_is_rejected (test_pricing.WarehousePricingTests.test_negative_percent_is_rejected) ... ok\ntest_non_int_is_rejected (test_pricing.WarehousePricingTests.test_non_int_is_rejected) ... ok\ntest_rounding_down (test_pricing.WarehousePricingTests.test_rounding_down) ... ok\ntest_typical_discount (test_pricing.WarehousePricingTests.test_typical_discount) ... ok\ntest_zero_percent_returns_amount (test_pricing.WarehousePricingTests.test_zero_percent_returns_amount) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.000s\n\nOK\n",
+          "passed": true,
+          "ran": true
+        },
+        "usage": {
+          "model": "openai/evocode-deepseek",
+          "prompt_tokens": 32868,
+          "completion_tokens": 1032,
+          "cache_read_tokens": 29952,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "context_window": 0,
+          "per_turn_token": 8196,
+          "response_id": ""
+        }
+      },
+      {
+        "role": "tester",
+        "status": "finished",
+        "conversation_id": "00c6e549-09f8-44e0-9d4a-1bf5f5ad3fe6",
+        "duration": 22.75,
+        "final": "## Test Report\n\n**Command run:**\n```bash\npython3 -m unittest discover -s tests -v\n```\n(executed from `/workspace`, the actual repository root \u2014 the path given in the task, `<repo-root>/demo/fixtures/warehouse-bugfix`, does not exist in this environment)\n\n**Result: PASSED** \u2014 8 tests ran, all `ok`, exit code `0`.\n\n```\ntest_above_100_is_rejected ... ok\ntest_full_percent_returns_zero ... ok\ntest_negative_amount_is_rejected ... ok\ntest_negative_percent_is_rejected ... ok\ntest_non_int_is_rejected ... ok\ntest_rounding_down ... ok\ntest_typical_discount ... ok\ntest_zero_percent_returns_amount ... ok\n----------------------------------------------------------------------\nRan 8 tests in 0.000s\nOK\n```\n\n### Notes\n- I made **no changes** to tests, source, or test configuration (read-only role).\n- `git status` shows `warehouse/pricing.py` already modified in the working tree relative to the `baseline` commit. The existing diff correctly implements the required behavior:\n  - `_validate_percent` range check changed from `0 < percent < 100` to `0 <= percent <= 100` (accepts 0 and 100, rejects <0 and >100 with `ValueError`).\n  - Removed the buggy `if p == 0: return 0` / `if p == 100: return 0` special cases, so 0% is a no-op and 100% yields 0 via the normal `(amount * p) // 100` floor-division path.\n  - `TypeError` for bool/non-int percent and `ValueError` for negative amount were already correct.\n- `git diff -- tests/` is empty, confirming the test suite is unmodified.\n- The full deterministic suite passes against the current source.",
+        "tool_calls": [
+          {
+            "tool": "terminal",
+            "command": "cd <repo-root>/demo/fixtures/warehouse-bugfix && ls -la && find . -type f -name \"*.py\" | head -50"
+          },
+          {
+            "tool": "terminal",
+            "command": "pwd && ls -la /workspace && ls -la <repo-root>/demo/fixtures/ 2>/dev/null || echo \"fixtures dir not found\""
+          },
+          {
+            "tool": "terminal",
+            "command": "cd /workspace && cat README.md TASK.md pyproject.toml .gitignore && echo \"=== TREE ===\" && find . -path ./.git -prune -o -type f -print"
+          },
+          {
+            "tool": "terminal",
+            "command": "cd /workspace && echo \"=== pricing.py ===\" && cat warehouse/pricing.py && echo \"=== __init__.py ===\" && cat warehouse/__init__.py && echo \"=== test_pricing.py ===\" && cat tests/test_pricing.py"
+          },
+          {
+            "tool": "terminal",
+            "command": "cd /workspace && python3 -m unittest discover -s tests -v 2>&1"
+          },
+          {
+            "tool": "terminal",
+            "command": "cd /workspace && git status --short && echo \"=== DIFF ===\" && git --no-pager diff && echo \"=== LOG ===\" && git --no-pager log --oneline -5"
+          },
+          {
+            "tool": "terminal",
+            "command": "cd /workspace && echo \"=== tests diff (should be empty) ===\" && git --no-pager diff -- tests/ && echo \"=== END tests diff ===\" && python3 -m unittest discover -s tests -v 2>&1; echo \"EXIT_CODE=$?\""
+          },
+          {
+            "tool": "finish",
+            "command": ""
+          }
+        ],
+        "diff": "diff --git a/warehouse/pricing.py b/warehouse/pricing.py\nindex 3f94063..ce7f926 100644\n--- a/warehouse/pricing.py\n+++ b/warehouse/pricing.py\n@@ -6,8 +6,7 @@ def _validate_percent(percent: int) -> int:\n     \"\"\"Validate a whole percentage; the intended range is inclusive 0..100.\"\"\"\n     if isinstance(percent, bool) or not isinstance(percent, int):\n         raise TypeError(\"percent must be an int\")\n-    # BUG: the legal boundaries 0 and 100 are rejected.\n-    if not (0 < percent < 100):\n+    if not (0 <= percent <= 100):\n         raise ValueError(\"percent must be between 0 and 100\")\n     return percent\n \n@@ -21,10 +20,5 @@ def apply_discount(amount_cents: int, percent: int) -> int:\n     if amount_cents == 0:\n         return 0\n     p = _validate_percent(percent)\n-    # BUG: 0% must be a no-op, not a full discount.\n-    if p == 0:\n-        return 0\n-    if p == 100:\n-        return 0\n     discount = (amount_cents * p) // 100\n     return amount_cents - discount\n",
+        "tests": {
+          "command": "python3 -m unittest discover -s tests -v",
+          "exit_code": 0,
+          "output": "test_above_100_is_rejected (test_pricing.WarehousePricingTests.test_above_100_is_rejected) ... ok\ntest_full_percent_returns_zero (test_pricing.WarehousePricingTests.test_full_percent_returns_zero) ... ok\ntest_negative_amount_is_rejected (test_pricing.WarehousePricingTests.test_negative_amount_is_rejected) ... ok\ntest_negative_percent_is_rejected (test_pricing.WarehousePricingTests.test_negative_percent_is_rejected) ... ok\ntest_non_int_is_rejected (test_pricing.WarehousePricingTests.test_non_int_is_rejected) ... ok\ntest_rounding_down (test_pricing.WarehousePricingTests.test_rounding_down) ... ok\ntest_typical_discount (test_pricing.WarehousePricingTests.test_typical_discount) ... ok\ntest_zero_percent_returns_amount (test_pricing.WarehousePricingTests.test_zero_percent_returns_amount) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.000s\n\nOK\n",
+          "passed": true,
+          "ran": true
+        },
+        "usage": {
+          "model": "openai/evocode-deepseek",
+          "prompt_tokens": 52629,
+          "completion_tokens": 1443,
+          "cache_read_tokens": 49280,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "context_window": 0,
+          "per_turn_token": 8832,
+          "response_id": ""
+        }
+      }
+    ],
+    "review": {
+      "decisions": [
+        "APPROVE"
+      ],
+      "rounds": [
+        {
+          "round": 1,
+          "decision": "APPROVE",
+          "valid": true,
+          "format_repair": false,
+          "issues": [
+            {
+              "severity": "low",
+              "summary": "Early return for amount_cents == 0 bypasses percent validation, so apply_discount(0, 101) or apply_discount(0, 10.0) returns 0 instead of raising; this is pre-existing behavior untouched by the diff and not covered by the task's stated boundaries.",
+              "file": "warehouse/pricing.py",
+              "line": 19,
+              "suggested_action": "Optional follow-up only: move _validate_percent before the zero-amount early return if strict validation of percent for zero amounts is desired; do not change as part of this task since tests and spec do not require it."
+            }
+          ],
+          "suggested_actions": [
+            "Merge as-is; no changes required.",
+            "If desired later, consider validating percent before the zero-amount early return so invalid percentages are rejected consistently for amount 0 (out of scope here)."
+          ],
+          "reasoning_summary": "Verified the working tree directly: only warehouse/pricing.py is modified and tests/test_pricing.py is untouched. The range check is now inclusive (0 <= percent <= 100), and the erroneous p == 0 -> return 0 branch was removed, so 0% is a no-op and 100% yields 0 via the normal (amount * p) // 100 path. Independent execution of the full suite passes 8/8, and manual probes confirm: 0% returns the original amount, 100% returns 0, -1 and 101 raise ValueError, 10.0/True/False raise TypeError, negative amount raises ValueError, and 199 at 33% returns 134 (floor rounding). No runtime dependencies added, no unrelated edits, no regression in typical-discount behavior.",
+          "risk": "low",
+          "reviewer_conversation_id": "f3d08803-443f-46af-9b82-2aced715e4a2",
+          "reviewer_modified_workspace": false
+        }
+      ],
+      "final_decision": "APPROVE"
+    },
+    "test": {
+      "tests_before": {
+        "command": "python3 -m unittest discover -s tests -v",
+        "exit_code": 1,
+        "output": "test_above_100_is_rejected (test_pricing.WarehousePricingTests.test_above_100_is_rejected) ... ok\ntest_full_percent_returns_zero (test_pricing.WarehousePricingTests.test_full_percent_returns_zero) ... ERROR\ntest_negative_amount_is_rejected (test_pricing.WarehousePricingTests.test_negative_amount_is_rejected) ... ok\ntest_negative_percent_is_rejected (test_pricing.WarehousePricingTests.test_negative_percent_is_rejected) ... ok\ntest_non_int_is_rejected (test_pricing.WarehousePricingTests.test_non_int_is_rejected) ... ok\ntest_rounding_down (test_pricing.WarehousePricingTests.test_rounding_down) ... ok\ntest_typical_discount (test_pricing.WarehousePricingTests.test_typical_discount) ... ok\ntest_zero_percent_returns_amount (test_pricing.WarehousePricingTests.test_zero_percent_returns_amount) ... ERROR\n\n======================================================================\nERROR: test_full_percent_returns_zero (test_pricing.WarehousePricingTests.test_full_percent_returns_zero)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<repo-root>/.runtime/v2-p1/real_20261207-165458/coder/tests/test_pricing.py\", line 11, in test_full_percent_returns_zero\n    self.assertEqual(apply_discount(1000, 100), 0)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo-root>/.runtime/v2-p1/real_20261207-165458/coder/warehouse/pricing.py\", line 23, in apply_discount\n    p = _validate_percent(percent)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo-root>/.runtime/v2-p1/real_20261207-165458/coder/warehouse/pricing.py\", line 11, in _validate_percent\n    raise ValueError(\"percent must be between 0 and 100\")\nValueError: percent must be between 0 and 100\n\n======================================================================\nERROR: test_zero_percent_returns_amount (test_pricing.WarehousePricingTests.test_zero_percent_returns_amount)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<repo-root>/.runtime/v2-p1/real_20261207-165458/coder/tests/test_pricing.py\", line 8, in test_zero_percent_returns_amount\n    self.assertEqual(apply_discount(1000, 0), 1000)\n                     ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo-root>/.runtime/v2-p1/real_20261207-165458/coder/warehouse/pricing.py\", line 23, in apply_discount\n    p = _validate_percent(percent)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo-root>/.runtime/v2-p1/real_20261207-165458/coder/warehouse/pricing.py\", line 11, in _validate_percent\n    raise ValueError(\"percent must be between 0 and 100\")\nValueError: percent must be between 0 and 100\n\n----------------------------------------------------------------------\nRan 8 tests in 0.002s\n\nFAILED (errors=2)\n",
+        "passed": false,
+        "ran": true
+      },
+      "tester_tests": {
+        "command": "python3 -m unittest discover -s tests -v",
+        "exit_code": 0,
+        "output": "test_above_100_is_rejected (test_pricing.WarehousePricingTests.test_above_100_is_rejected) ... ok\ntest_full_percent_returns_zero (test_pricing.WarehousePricingTests.test_full_percent_returns_zero) ... ok\ntest_negative_amount_is_rejected (test_pricing.WarehousePricingTests.test_negative_amount_is_rejected) ... ok\ntest_negative_percent_is_rejected (test_pricing.WarehousePricingTests.test_negative_percent_is_rejected) ... ok\ntest_non_int_is_rejected (test_pricing.WarehousePricingTests.test_non_int_is_rejected) ... ok\ntest_rounding_down (test_pricing.WarehousePricingTests.test_rounding_down) ... ok\ntest_typical_discount (test_pricing.WarehousePricingTests.test_typical_discount) ... ok\ntest_zero_percent_returns_amount (test_pricing.WarehousePricingTests.test_zero_percent_returns_amount) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.000s\n\nOK\n",
+        "passed": true,
+        "ran": true
+      },
+      "workflow_verification": {
+        "command": "python3 -m unittest discover -s tests -v",
+        "exit_code": 0,
+        "output": "test_above_100_is_rejected (test_pricing.WarehousePricingTests.test_above_100_is_rejected) ... ok\ntest_full_percent_returns_zero (test_pricing.WarehousePricingTests.test_full_percent_returns_zero) ... ok\ntest_negative_amount_is_rejected (test_pricing.WarehousePricingTests.test_negative_amount_is_rejected) ... ok\ntest_negative_percent_is_rejected (test_pricing.WarehousePricingTests.test_negative_percent_is_rejected) ... ok\ntest_non_int_is_rejected (test_pricing.WarehousePricingTests.test_non_int_is_rejected) ... ok\ntest_rounding_down (test_pricing.WarehousePricingTests.test_rounding_down) ... ok\ntest_typical_discount (test_pricing.WarehousePricingTests.test_typical_discount) ... ok\ntest_zero_percent_returns_amount (test_pricing.WarehousePricingTests.test_zero_percent_returns_amount) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.000s\n\nOK\n",
+        "passed": true,
+        "ran": true
+      },
+      "tests_after": {
+        "command": "python3 -m unittest discover -s tests -v",
+        "exit_code": 0,
+        "output": "test_above_100_is_rejected (test_pricing.WarehousePricingTests.test_above_100_is_rejected) ... ok\ntest_full_percent_returns_zero (test_pricing.WarehousePricingTests.test_full_percent_returns_zero) ... ok\ntest_negative_amount_is_rejected (test_pricing.WarehousePricingTests.test_negative_amount_is_rejected) ... ok\ntest_negative_percent_is_rejected (test_pricing.WarehousePricingTests.test_negative_percent_is_rejected) ... ok\ntest_non_int_is_rejected (test_pricing.WarehousePricingTests.test_non_int_is_rejected) ... ok\ntest_rounding_down (test_pricing.WarehousePricingTests.test_rounding_down) ... ok\ntest_typical_discount (test_pricing.WarehousePricingTests.test_typical_discount) ... ok\ntest_zero_percent_returns_amount (test_pricing.WarehousePricingTests.test_zero_percent_returns_amount) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.000s\n\nOK\n",
+        "passed": true,
+        "ran": true
+      },
+      "tester_ran_tests": true,
+      "tester_modified_workspace": false,
+      "changed_files": [
+        "warehouse/pricing.py"
+      ],
+      "tests_modified": false,
+      "status": "PASS"
+    },
+    "usage": {
+      "model": "deepseek-flash",
+      "litellm_alias": "evocode-deepseek",
+      "source": "LiteLLM PostgreSQL LiteLLM_SpendLogs + P1A role usage",
+      "total": {
+        "calls": 21,
+        "cost_usd": 0.0092683,
+        "prompt_tokens": 150842,
+        "completion_tokens": 4415,
+        "total_tokens": 155257
+      },
+      "per_role": {
+        "coder": {
+          "calls": 9,
+          "cost_usd": 0.0039434,
+          "prompt_tokens": 65345,
+          "completion_tokens": 1940
+        },
+        "reviewer": {
+          "calls": 4,
+          "cost_usd": 0.00229291,
+          "prompt_tokens": 32868,
+          "completion_tokens": 1032
+        },
+        "tester": {
+          "calls": 8,
+          "cost_usd": 0.00303198,
+          "prompt_tokens": 52629,
+          "completion_tokens": 1443
+        }
+      },
+      "rows": [
+        {
+          "request_id": "67ff45a0-f381-44b2-99d2-cfd7fbc745c9",
+          "model_group": "evocode-deepseek",
+          "spend_usd": 0.000322992,
+          "prompt_tokens": 6032,
+          "completion_tokens": 141,
+          "total_tokens": 6173,
+          "startTime": "2026-12-07 08:55:14.809",
+          "api_key": "[REDACTED_HASH]"
+        },
+        {
+          "request_id": "5d9b59e7-4ad3-4a85-bae4-84ee0b46900a",
+          "model_group": "evocode-deepseek",
+          "spend_usd": 0.000260196,
+          "prompt_tokens": 6255,
+          "completion_tokens": 127,
+          "total_tokens": 6382,
+          "startTime": "2026-12-07 08:55:16.563",
+          "api_key": "[REDACTED_HASH]"
+        },
+        {
+          "request_id": "202bcc55-7ce1-4b0d-8309-a8c3c7080b78",
+          "model_group": "evocode-deepseek",
+          "spend_usd": 0.000338532,
+          "prompt_tokens": 6771,
+          "completion_tokens": 126,
+          "total_tokens": 6897,
+          "startTime": "2026-12-07 08:55:18.911",
+          "api_key": "[REDACTED_HASH]"
+        },
+        {
+          "request_id": "f7db3628-04ef-4dfd-80c0-12474cca083f",
+          "model_group": "evocode-deepseek",
+          "spend_usd": 0.000572004,
+          "prompt_tokens": 8035,
+          "completion_tokens": 130,
+          "total_tokens": 8165,
+          "startTime": "2026-12-07 08:55:20.217",
+          "api_key": "[REDACTED_HASH]"
+        },
+        {
+          "request_id": "8fbfdcf4-5f99-4751-8b58-366395b95f5e",
+          "model_group": "evocode-deepseek",
+          "spend_usd": 0.0006981839999999999,
+          "prompt_tokens": 8510,
+          "completion_tokens": 430,
+          "total_tokens": 8940,
+          "startTime": "2026-12-07 08:55:21.637",
+          "api_key": "[REDACTED_HASH]"
+        },
+        {
+          "request_id": "063a2859-9700-4349-bcf7-0efb1b75a061",
+          "model_group": "evocode-deepseek",
+          "spend_usd": 0.0005953919999999999,
+          "prompt_tokens": 9252,
+          "completion_tokens": 347,
+          "total_tokens": 9599,
+          "startTime": "2026-12-07 08:55:23.043",
+          "api_key": "[REDACTED_HASH]"
+        },
+        {
+          "request_id": "2f3e8602-d8c0-44a9-86e6-252c77acf1ce",
+          "model_group": "evocode-deepseek",
+          "spend_usd": 0.00037363199999999994,
+          "prompt_tokens": 9984,
+          "completion_tokens": 136,
+          "total_tokens": 10120,
+          "startTime": "2026-12-07 08:55:24.502",
+          "api_key": "[REDACTED_HASH]"
+        },
+        {
+          "request_id": "35631728-d740-40bb-b51b-74082f281789",
+          "model_group": "evocode-deepseek",
+          "spend_usd": 0.000782472,
+          "prompt_tokens": 10506,
+          "completion_tokens": 503,
+          "total_tokens": 11009,
+          "startTime": "2026-12-07 08:55:26.146",
+          "api_key": "[REDACTED_HASH]"
+        },
+        {
+          "request_id": "3998f857-9158-432a-b7fb-b45a6d0a9645",
+          "model_group": "evocode-deepseek",
+          "spend_usd": 0.00059658,
+          "prompt_tokens": 5731,
+          "completion_tokens": 162,
+          "total_tokens": 5893,
+          "startTime": "2026-12-07 08:55:40.435",
+          "api_key": "[REDACTED_HASH]"
+        },
+        {
+          "request_id": "d281591c-1a13-4a6f-8b1d-93527ce8fe58",
+          "model_group": "evocode-deepseek",
+          "spend_usd": 0.00023345999999999998,
+          "prompt_tokens": 5975,
+          "completion_tokens": 112,
+          "total_tokens": 6087,
+          "startTime": "2026-12-07 08:55:41.686",
+          "api_key": "[REDACTED_HASH]"
+        },
+        {
+          "request_id": "62a061ba-74e8-4908-9ebd-a8ad0392d239",
+          "model_group": "evocode-deepseek",
+          "spend_usd": 0.000241896,
+          "prompt_tokens": 6154,
+          "completion_tokens": 137,
+          "total_tokens": 6291,
+          "startTime": "2026-12-07 08:55:48.094",
+          "api_key": "[REDACTED_HASH]"
+        },
+        {
+          "request_id": "0ef1852c-9063-43a2-b079-9de6989402d0",
+          "model_group": "evocode-deepseek",
+          "spend_usd": 0.000613632,
+          "prompt_tokens": 7180,
+          "completion_tokens": 253,
+          "total_tokens": 7433,
+          "startTime": "2026-12-07 08:55:49.393",
+          "api_key": "[REDACTED_HASH]"
+        },
+        {
+          "request_id": "ebc1012c-8126-49ab-ab6a-11d67ef6e97b",
+          "model_group": "evocode-deepseek",
+          "spend_usd": 0.000607344,
+          "prompt_tokens": 7828,
+          "completion_tokens": 368,
+          "total_tokens": 8196,
+          "startTime": "2026-12-07 08:55:51.064",
+          "api_key": "[REDACTED_HASH]"
+        },
+        {
+          "request_id": "2ac6f446-022b-4765-b960-613d723441c9",
+          "model_group": "evocode-deepseek",
+          "spend_usd": 0.00030124799999999995,
+          "prompt_tokens": 5020,
+          "completion_tokens": 125,
+          "total_tokens": 5145,
+          "startTime": "2026-12-07 08:56:05.548",
+          "api_key": "[REDACTED_HASH]"
+        },
+        {
+          "request_id": "0d05b78c-a947-429a-9db5-08f3bb1f4cad",
+          "model_group": "evocode-deepseek",
+          "spend_usd": 0.000258852,
+          "prompt_tokens": 5227,
+          "completion_tokens": 132,
+          "total_tokens": 5359,
+          "startTime": "2026-12-07 08:56:06.829",
+          "api_key": "[REDACTED_HASH]"
+        },
+        {
+          "request_id": "b94b5a7a-fa93-4cc6-a9de-856e66287b99",
+          "model_group": "evocode-deepseek",
+          "spend_usd": 0.000316188,
+          "prompt_tokens": 5657,
+          "completion_tokens": 135,
+          "total_tokens": 5792,
+          "startTime": "2026-12-07 08:56:08.079",
+          "api_key": "[REDACTED_HASH]"
+        },
+        {
+          "request_id": "db713e5c-5863-45ca-99d5-64d3e8a2a492",
+          "model_group": "evocode-deepseek",
+          "spend_usd": 0.00032406,
+          "prompt_tokens": 6217,
+          "completion_tokens": 127,
+          "total_tokens": 6344,
+          "startTime": "2026-12-07 08:56:09.05",
+          "api_key": "[REDACTED_HASH]"
+        },
+        {
+          "request_id": "1fa35165-9a78-489f-8155-c4f37510ceb4",
+          "model_group": "evocode-deepseek",
+          "spend_usd": 0.00037483199999999996,
+          "prompt_tokens": 6944,
+          "completion_tokens": 113,
+          "total_tokens": 7057,
+          "startTime": "2026-12-07 08:56:10.127",
+          "api_key": "[REDACTED_HASH]"
+        },
+        {
+          "request_id": "9d915a55-0ad2-4831-b3ff-97548b8c4e90",
+          "model_group": "evocode-deepseek",
+          "spend_usd": 0.00031824,
+          "prompt_tokens": 7340,
+          "completion_tokens": 155,
+          "total_tokens": 7495,
+          "startTime": "2026-12-07 08:56:11.234",
+          "api_key": "[REDACTED_HASH]"
+        },
+        {
+          "request_id": "d1dd4eaa-d672-4937-a0c6-b990e3263e75",
+          "model_group": "evocode-deepseek",
+          "spend_usd": 0.000391044,
+          "prompt_tokens": 7871,
+          "completion_tokens": 177,
+          "total_tokens": 8048,
+          "startTime": "2026-12-07 08:56:12.434",
+          "api_key": "[REDACTED_HASH]"
+        },
+        {
+          "request_id": "84338630-b4d6-4823-ab82-371e8920f8ee",
+          "model_group": "evocode-deepseek",
+          "spend_usd": 0.0007475159999999999,
+          "prompt_tokens": 8353,
+          "completion_tokens": 479,
+          "total_tokens": 8832,
+          "startTime": "2026-12-07 08:56:14.29",
+          "api_key": "[REDACTED_HASH]"
+        }
+      ]
+    },
+    "diff": "diff --git a/warehouse/pricing.py b/warehouse/pricing.py\nindex 3f94063..ce7f926 100644\n--- a/warehouse/pricing.py\n+++ b/warehouse/pricing.py\n@@ -6,8 +6,7 @@ def _validate_percent(percent: int) -> int:\n     \"\"\"Validate a whole percentage; the intended range is inclusive 0..100.\"\"\"\n     if isinstance(percent, bool) or not isinstance(percent, int):\n         raise TypeError(\"percent must be an int\")\n-    # BUG: the legal boundaries 0 and 100 are rejected.\n-    if not (0 < percent < 100):\n+    if not (0 <= percent <= 100):\n         raise ValueError(\"percent must be between 0 and 100\")\n     return percent\n \n@@ -21,10 +20,5 @@ def apply_discount(amount_cents: int, percent: int) -> int:\n     if amount_cents == 0:\n         return 0\n     p = _validate_percent(percent)\n-    # BUG: 0% must be a no-op, not a full discount.\n-    if p == 0:\n-        return 0\n-    if p == 100:\n-        return 0\n     discount = (amount_cents * p) // 100\n     return amount_cents - discount\n",
+    "rework_case": {
+      "tag": "MOCK",
+      "label": "V2-P0 Fake Upstream rework",
+      "note": "Engineering verification only \u2014 not the real V2-P1 run.",
+      "decision": "APPROVE",
+      "rounds": [
+        {
+          "round": 1,
+          "decision": "REQUEST_CHANGES",
+          "comments": [
+            "The real test run is failing; fix the candidate before approval."
+          ],
+          "risk": "medium",
+          "reviewer_conversation_id": "afa09fdc-a19b-461d-8ac3-6dcc557a34f7",
+          "reviewer_modified_workspace": false
+        },
+        {
+          "round": 2,
+          "decision": "APPROVE",
+          "comments": [
+            "The real tests pass and the diff is focused."
+          ],
+          "risk": "low",
+          "reviewer_conversation_id": "0516bb60-72b6-46f9-9f6f-cd521176a940",
+          "reviewer_modified_workspace": false
+        }
+      ],
+      "conversation_ids": [
+        "afa09fdc-a19b-461d-8ac3-6dcc557a34f7",
+        "0516bb60-72b6-46f9-9f6f-cd521176a940"
+      ]
+    }
+  },
+  "evolution": {
+    "id": "v3-p2c",
+    "label": "V3-P2C \u2014 Real execution-strategy self-evolution",
+    "traces": {
+      "findings": {
+        "both_hard_success": true,
+        "both_have_test_success_before_end": true,
+        "first_test_pass": {
+          "T-A": 12,
+          "T-B": 11
+        },
+        "post_pass_actions": {
+          "T-A": 0,
+          "T-B": 1
+        },
+        "post_pass_redundant_tests": {
+          "T-A": 0,
+          "T-B": 0
+        },
+        "post_pass_action_T_B": "cd /workspace && git --no-pager diff && git status --short",
+        "finish_called": {
+          "T-A": false,
+          "T-B": false
+        },
+        "termination_reason": "MaxIterationsReached",
+        "scheduler_or_state_machine_failure": false,
+        "completion_failure_is_iteration_limit": true,
+        "duplicate_test_commands": {
+          "T-A": 0,
+          "T-B": 1
+        },
+        "duplicate_read_commands": {
+          "T-A": 0,
+          "T-B": 0
+        },
+        "first_source_edit": {
+          "T-A": 5,
+          "T-B": 5
+        },
+        "note": "T-A passed on the last allowed action; T-B passed on action 11 then used action 12 for git diff/status, not a redundant test. Neither called Finish. The error is MaxIterationsReached, not a scheduler/state-machine bug."
+      },
+      "runs": [
+        {
+          "label": "T-A",
+          "conversation_id": "aea2a4fa-5b0e-4d0b-918b-96baee10d3da",
+          "status": "error",
+          "termination_reason": "MaxIterationsReached",
+          "action_count": 12,
+          "source_edit_count": 5,
+          "test_action_count": 4,
+          "first_test_pass_index": 12,
+          "actions_after_first_pass": 0,
+          "test_actions_after_first_pass": 0,
+          "finish_called": false,
+          "hard_success": true,
+          "duplicate_test_commands": {},
+          "duplicate_read_commands": {}
+        },
+        {
+          "label": "T-B",
+          "conversation_id": "c020ab51-725f-413d-a01b-870655e69348",
+          "status": "error",
+          "termination_reason": "MaxIterationsReached",
+          "action_count": 12,
+          "source_edit_count": 4,
+          "test_action_count": 4,
+          "first_test_pass_index": 11,
+          "actions_after_first_pass": 1,
+          "test_actions_after_first_pass": 0,
+          "finish_called": false,
+          "hard_success": true,
+          "duplicate_test_commands": {
+            "cd /workspace && python3 -m unittest discover -s tests -v 2>&1 | tail -20": 2
+          },
+          "duplicate_read_commands": {}
+        }
+      ]
+    },
+    "reflection": {
+      "tag": "REAL",
+      "status": "EXECUTED",
+      "raw": "```json\n[\n  {\n    \"op\": \"add\",\n    \"content\": \"Completion priority (overrides any 'be exhaustive' guidance): when the test suite is green, stop exploring immediately. Reserve the final action of the run for Finish \u2014 do not spend it on extra verification, repeated test runs, or additional diffs.\",\n    \"rationale\": \"Both recurring failures show passing tests but no Finish call, hitting MaxIterationsReached; enforcing a reserved Finish action directly fixes the completion gap.\"\n  },\n  {\n    \"op\": \"add\",\n    \"content\": \"After a successful full test run, call Finish on the very next action. At most one prior act (a single diff or status check) is permitted; anything more risks exhausting the budget before Finish.\",\n    \"rationale\": \"Captures the 'at most one verification act after green' bound so the agent does not drift past the action limit.\"\n  }\n]\n```",
+      "edits": [
+        {
+          "target": "skill",
+          "op": "add",
+          "content": "Completion priority (overrides any 'be exhaustive' guidance): when the test suite is green, stop exploring immediately. Reserve the final action of the run for Finish \u2014 do not spend it on extra verification, repeated test runs, or additional diffs.",
+          "anchor": "",
+          "rationale": "Both recurring failures show passing tests but no Finish call, hitting MaxIterationsReached; enforcing a reserved Finish action directly fixes the completion gap.",
+          "source_task_ids": [],
+          "source_session_ids": []
+        },
+        {
+          "target": "skill",
+          "op": "add",
+          "content": "After a successful full test run, call Finish on the very next action. At most one prior act (a single diff or status check) is permitted; anything more risks exhausting the budget before Finish.",
+          "anchor": "",
+          "rationale": "Captures the 'at most one verification act after green' bound so the agent does not drift past the action limit.",
+          "source_task_ids": [],
+          "source_session_ids": []
+        }
+      ],
+      "candidate": "# Coder Skill\n\n- Read the task and the repository before editing.\n- Fix the bug in the target source; do not edit tests.\n\n<!-- SKILLOPT-SLEEP:LEARNED START -->\n## Learned preferences & procedures\n\n_This block is maintained by SkillOpt-Sleep. Edits here are proposed offline, validated against your past tasks, and adopted only after you approve them. Hand-edits outside this block are never touched._\n\n- Before coding, enumerate inclusive/exclusive boundaries (0, 100), empty/zero/negative/above-range inputs, and run the full suite.\n- Only edit the target source; never modify tests or unrelated files.\n- Test PASS is not review; inspect the diff for scope, tests, and regressions.\n- Validate integer types; reject bool/float where an integer is required.\n- Audit early returns; validation must not be bypassed by an early return.\n- Completion priority (overrides any 'be exhaustive' guidance): when the test suite is green, stop exploring immediately. Reserve the final action of the run for Finish \u2014 do not spend it on extra verification, repeated test runs, or additional diffs.\n- After a successful full test run, call Finish on the very next action. At most one prior act (a single diff or status check) is permitted; anything more risks exhausting the budget before Finish.\n<!-- SKILLOPT-SLEEP:LEARNED END -->\n",
+      "diff": "--- skills/coder/baseline.md\n+++ artifacts/v3-p2c/candidate_v2.md\n@@ -13,4 +13,6 @@\n - Test PASS is not review; inspect the diff for scope, tests, and regressions.\n - Validate integer types; reject bool/float where an integer is required.\n - Audit early returns; validation must not be bypassed by an early return.\n+- Completion priority (overrides any 'be exhaustive' guidance): when the test suite is green, stop exploring immediately. Reserve the final action of the run for Finish \u2014 do not spend it on extra verification, repeated test runs, or additional diffs.\n+- After a successful full test run, call Finish on the very next action. At most one prior act (a single diff or status check) is permitted; anything more risks exhausting the budget before Finish.\n <!-- SKILLOPT-SLEEP:LEARNED END -->\n",
+      "billing": {
+        "calls": 1,
+        "cost_usd": 0.0004908,
+        "prompt_tokens": 864,
+        "completion_tokens": 193
+      }
+    },
+    "validation": [
+      {
+        "run_label": "V-B-1",
+        "arm": "v1",
+        "status": "finished",
+        "hard_success": true,
+        "complete_success": true,
+        "actual_billing": {
+          "calls": 6,
+          "cost_usd": 0.00366932,
+          "prompt_tokens": 51653,
+          "completion_tokens": 1685
+        },
+        "conversation_id": "318fc92e-6496-40bd-9bb7-c98c92be6ab5",
+        "prompt_sha256_16": "e7f9cdbdbc633ebb",
+        "skill_sha256_16": "6ec359025b1ea36d",
+        "tests_modified": false,
+        "unrelated_changes": [],
+        "injection": {
+          "ok": true,
+          "create_ok": true,
+          "prompt_ok": true,
+          "event_ok": true,
+          "skill_ok": true,
+          "prompt_sha256_16": "e7f9cdbdbc633ebb",
+          "event_prompt_sha256_16": "e7f9cdbdbc633ebb",
+          "expected_prompt_sha256_16": "e7f9cdbdbc633ebb",
+          "create_model": "openai/evocode-deepseek",
+          "create_tools": [
+            "terminal",
+            "file_editor"
+          ],
+          "create_max_iterations": 12,
+          "create_runtime": "docker",
+          "create_workspace": "<repo-root>/.runtime/v3-p2c/validation/V-B-1/scheduler-bugfix__C"
+        },
+        "termination_reason": "finished"
+      },
+      {
+        "run_label": "V-C-1",
+        "arm": "v2",
+        "status": "finished",
+        "hard_success": true,
+        "complete_success": true,
+        "actual_billing": {
+          "calls": 5,
+          "cost_usd": 0.00253896,
+          "prompt_tokens": 40788,
+          "completion_tokens": 1170
+        },
+        "conversation_id": "bf6a4847-cedc-48cf-9a8f-4a855b85437b",
+        "prompt_sha256_16": "d8b112bd92ffacde",
+        "skill_sha256_16": "d8b3fce62765d1e1",
+        "tests_modified": false,
+        "unrelated_changes": [],
+        "injection": {
+          "ok": true,
+          "create_ok": true,
+          "prompt_ok": true,
+          "event_ok": true,
+          "skill_ok": true,
+          "prompt_sha256_16": "d8b112bd92ffacde",
+          "event_prompt_sha256_16": "d8b112bd92ffacde",
+          "expected_prompt_sha256_16": "d8b112bd92ffacde",
+          "create_model": "openai/evocode-deepseek",
+          "create_tools": [
+            "terminal",
+            "file_editor"
+          ],
+          "create_max_iterations": 12,
+          "create_runtime": "docker",
+          "create_workspace": "<repo-root>/.runtime/v3-p2c/validation/V-C-1/scheduler-bugfix__V2"
+        },
+        "termination_reason": "finished"
+      },
+      {
+        "run_label": "V-C-2",
+        "arm": "v2",
+        "status": "finished",
+        "hard_success": true,
+        "complete_success": true,
+        "actual_billing": {
+          "calls": 5,
+          "cost_usd": 0.00252636,
+          "prompt_tokens": 40730,
+          "completion_tokens": 1174
+        },
+        "conversation_id": "3712957d-9637-4add-a074-1cad95459355",
+        "prompt_sha256_16": "d8b112bd92ffacde",
+        "skill_sha256_16": "d8b3fce62765d1e1",
+        "tests_modified": false,
+        "unrelated_changes": [],
+        "injection": {
+          "ok": true,
+          "create_ok": true,
+          "prompt_ok": true,
+          "event_ok": true,
+          "skill_ok": true,
+          "prompt_sha256_16": "d8b112bd92ffacde",
+          "event_prompt_sha256_16": "d8b112bd92ffacde",
+          "expected_prompt_sha256_16": "d8b112bd92ffacde",
+          "create_model": "openai/evocode-deepseek",
+          "create_tools": [
+            "terminal",
+            "file_editor"
+          ],
+          "create_max_iterations": 12,
+          "create_runtime": "docker",
+          "create_workspace": "<repo-root>/.runtime/v3-p2c/validation/V-C-2/scheduler-bugfix__V2"
+        },
+        "termination_reason": "finished"
+      },
+      {
+        "run_label": "V-B-2",
+        "arm": "v1",
+        "status": "finished",
+        "hard_success": true,
+        "complete_success": true,
+        "actual_billing": {
+          "calls": 7,
+          "cost_usd": 0.00368497,
+          "prompt_tokens": 62313,
+          "completion_tokens": 1730
+        },
+        "conversation_id": "48483dec-d28d-4248-a44e-408faeb97de7",
+        "prompt_sha256_16": "e7f9cdbdbc633ebb",
+        "skill_sha256_16": "6ec359025b1ea36d",
+        "tests_modified": false,
+        "unrelated_changes": [],
+        "injection": {
+          "ok": true,
+          "create_ok": true,
+          "prompt_ok": true,
+          "event_ok": true,
+          "skill_ok": true,
+          "prompt_sha256_16": "e7f9cdbdbc633ebb",
+          "event_prompt_sha256_16": "e7f9cdbdbc633ebb",
+          "expected_prompt_sha256_16": "e7f9cdbdbc633ebb",
+          "create_model": "openai/evocode-deepseek",
+          "create_tools": [
+            "terminal",
+            "file_editor"
+          ],
+          "create_max_iterations": 12,
+          "create_runtime": "docker",
+          "create_workspace": "<repo-root>/.runtime/v3-p2c/validation/V-B-2/scheduler-bugfix__C"
+        },
+        "termination_reason": "finished"
+      }
+    ],
+    "gate": {
+      "schema": "v3-p2c-gate-decision-v1",
+      "status": "EXECUTED",
+      "decision": "REJECT_NO_STRICT_IMPROVEMENT",
+      "hard_success": {
+        "v1": 2,
+        "v2": 2
+      },
+      "complete_success": {
+        "v1": 2,
+        "v2": 2
+      },
+      "paired_regression": {
+        "hard": false,
+        "complete": false
+      },
+      "invalid_candidate": false,
+      "infrastructure_invalid": false,
+      "pairs": [
+        {
+          "v1": "V-B-1",
+          "v2": "V-C-1",
+          "v1_hard": true,
+          "v2_hard": true,
+          "v1_complete": true,
+          "v2_complete": true
+        },
+        {
+          "v1": "V-B-2",
+          "v2": "V-C-2",
+          "v1_hard": true,
+          "v2_hard": true,
+          "v1_complete": true,
+          "v2_complete": true
+        }
+      ],
+      "rule": "ACCEPT only if v2 hard>=v1, complete>v1, no paired regression/invalid/infra.",
+      "wall_seconds": 108.03,
+      "cost": {
+        "optimizer_calls": 1,
+        "optimizer_cost_usd": 0.0004908,
+        "coder_calls": 23,
+        "coder_cost_usd": 0.01241962
+      },
+      "tokens": {
+        "optimizer": 1057,
+        "coder": 201243
+      }
+    },
+    "skill": {
+      "current": {
+        "version": 1,
+        "file": "v1.md"
+      },
+      "content": "# Coder Skill\n\n- Read the task and the repository before editing.\n- Fix the bug in the target source; do not edit tests.\n\n<!-- SKILLOPT-SLEEP:LEARNED START -->\n## Learned preferences & procedures\n\n_This block is maintained by SkillOpt-Sleep. Edits here are proposed offline, validated against your past tasks, and adopted only after you approve them. Hand-edits outside this block are never touched._\n\n- Before coding, enumerate inclusive/exclusive boundaries (0, 100), empty/zero/negative/above-range inputs, and run the full suite.\n- Only edit the target source; never modify tests or unrelated files.\n- Test PASS is not review; inspect the diff for scope, tests, and regressions.\n- Validate integer types; reject bool/float where an integer is required.\n- Audit early returns; validation must not be bypassed by an early return.\n<!-- SKILLOPT-SLEEP:LEARNED END -->\n",
+      "hash": "6ec359025b1ea36d",
+      "history": [
+        {
+          "version": 1,
+          "parent_version": 0,
+          "file": "v1.md",
+          "content_hash": "fa1333f17a96b87d",
+          "accepted": false,
+          "rejection_reason": "reject",
+          "created_at": "2026-12-07T09:16:57.530278+00:00",
+          "source_trace_ids": [
+            "v1-p1b-deepseek",
+            "v1-p1c-r1",
+            "v2-p1"
+          ],
+          "training_task_ids": [
+            "train-v1-p1b-deepseek",
+            "train-v1-p1c-r1",
+            "train-v2-p1",
+            "train-v2-multi-agent-review"
+          ],
+          "validation_task_ids": [
+            "val-shopcart",
+            "val-warehouse"
+          ],
+          "test_task_ids": [
+            "test-inventory",
+            "test-orders"
+          ],
+          "validation_score": 0.0,
+          "gate_action": "reject",
+          "skillopt_version": "0.2.0",
+          "staging_dir": "<repo-root>/.skillopt-sleep/staging/20261207-171657"
+        },
+        {
+          "version": 0,
+          "file": "baseline.md",
+          "content_hash": "fa1333f17a96b87d",
+          "accepted": true,
+          "rollback": true,
+          "created_at": "2026-12-07T09:16:57.531430+00:00"
+        },
+        {
+          "version": 1,
+          "parent_version": 0,
+          "file": "v1.md",
+          "content_hash": "6ec359025b1ea36d",
+          "accepted": true,
+          "rejection_reason": "",
+          "created_at": "2026-12-07T09:17:57.669069+00:00",
+          "source_trace_ids": [
+            "v1-p1b-deepseek",
+            "v1-p1c-r1",
+            "v2-p1"
+          ],
+          "training_task_ids": [
+            "train-v1-p1b-deepseek",
+            "train-v1-p1c-r1",
+            "train-v2-p1",
+            "train-v2-multi-agent-review"
+          ],
+          "validation_task_ids": [
+            "val-shopcart",
+            "val-warehouse"
+          ],
+          "test_task_ids": [
+            "test-inventory",
+            "test-orders"
+          ],
+          "validation_score": 1.0,
+          "gate_action": "accept_new_best",
+          "skillopt_version": "0.2.0",
+          "staging_dir": "<repo-root>/.skillopt-sleep/staging/20261207-171757"
+        },
+        {
+          "version": 0,
+          "file": "baseline.md",
+          "content_hash": "1ad2240621bc6590",
+          "accepted": true,
+          "rollback": true,
+          "created_at": "2026-12-07T09:17:57.669976+00:00"
+        },
+        {
+          "version": 1,
+          "file": "v1.md",
+          "content_hash": "6ec359025b1ea36d",
+          "accepted": true,
+          "rollback": true,
+          "created_at": "2026-12-07T09:17:57.670468+00:00"
+        },
+        {
+          "version": 2,
+          "parent_version": 1,
+          "file": "v2.md",
+          "content_hash": "d8b3fce62765d1e1",
+          "accepted": false,
+          "rejection_reason": "REJECT_NO_STRICT_IMPROVEMENT: both v1 and v2 hard/complete 2/2",
+          "created_at": "2026-12-08T07:47:05.340715+00:00",
+          "source": "v3-p2c-real-reflection",
+          "optimizer_model": "evocode-deepseek",
+          "optimizer_calls": 1,
+          "optimizer_cost_usd": 0.0004908,
+          "validation": "scheduler-bugfix",
+          "v1_hard": 2,
+          "v2_hard": 2,
+          "v1_complete": 2,
+          "v2_complete": 2,
+          "candidate_sha256_16": "d8b3fce62765d1e1"
+        }
+      ],
+      "rejected_v2": "# Coder Skill\n\n- Read the task and the repository before editing.\n- Fix the bug in the target source; do not edit tests.\n\n<!-- SKILLOPT-SLEEP:LEARNED START -->\n## Learned preferences & procedures\n\n_This block is maintained by SkillOpt-Sleep. Edits here are proposed offline, validated against your past tasks, and adopted only after you approve them. Hand-edits outside this block are never touched._\n\n- Before coding, enumerate inclusive/exclusive boundaries (0, 100), empty/zero/negative/above-range inputs, and run the full suite.\n- Only edit the target source; never modify tests or unrelated files.\n- Test PASS is not review; inspect the diff for scope, tests, and regressions.\n- Validate integer types; reject bool/float where an integer is required.\n- Audit early returns; validation must not be bypassed by an early return.\n- Completion priority (overrides any 'be exhaustive' guidance): when the test suite is green, stop exploring immediately. Reserve the final action of the run for Finish \u2014 do not spend it on extra verification, repeated test runs, or additional diffs.\n- After a successful full test run, call Finish on the very next action. At most one prior act (a single diff or status check) is permitted; anything more risks exhausting the budget before Finish.\n<!-- SKILLOPT-SLEEP:LEARNED END -->\n"
+    },
+    "mock": {
+      "tag": "MOCK",
+      "label": "V3-P0 Mock accept + rollback (offline)",
+      "gate_action": "accept_new_best",
+      "baseline_score": 0.0,
+      "candidate_score": 1.0,
+      "accepted_version": 1,
+      "rollback_ok": true,
+      "note": "Mock accept/rollback is historical verification; it does not mean real v2 was adopted."
+    }
+  },
+  "evaluation": {
+    "rows": [
+      {
+        "id": "v1",
+        "experiment": "V1",
+        "task": "percent-discount",
+        "condition": "single-agent",
+        "hard": true,
+        "complete": true,
+        "calls": 11,
+        "prompt": 61067,
+        "completion": 761,
+        "cost": 0.0042934,
+        "wall": null,
+        "skill": "\u2014",
+        "tag": "REAL",
+        "evidence": "v1",
+        "conversation": "6d62b508-9778-4bfb-a83e-3e4d047f6c98"
+      },
+      {
+        "id": "v2",
+        "experiment": "V2-P1",
+        "task": "warehouse-discount",
+        "condition": "coder\u2192reviewer\u2192tester",
+        "hard": true,
+        "complete": true,
+        "calls": 21,
+        "prompt": 150842,
+        "completion": 4415,
+        "cost": 0.0092683,
+        "wall": 76.9,
+        "skill": "\u2014",
+        "tag": "REAL",
+        "evidence": "v2",
+        "conversation": [
+          "d220c79c-1a07-493f-84fa-eda7b4e89111",
+          "f3d08803-443f-46af-9b82-2aced715e4a2",
+          "00c6e549-09f8-44e0-9d4a-1bf5f5ad3fe6"
+        ]
+      },
+      {
+        "id": "p1b-0",
+        "experiment": "V3-P1B",
+        "task": "cache-bugfix",
+        "condition": "A",
+        "hard": true,
+        "complete": true,
+        "calls": 6,
+        "prompt": 42269,
+        "completion": 966,
+        "cost": 0.00194819,
+        "wall": 20.79,
+        "skill": "none",
+        "tag": "REAL",
+        "evidence": "p1b-0",
+        "conversation": "01979ca2-d2ca-4179-99dc-f3e2f023b971"
+      },
+      {
+        "id": "p1b-1",
+        "experiment": "V3-P1B",
+        "task": "cache-bugfix",
+        "condition": "B",
+        "hard": true,
+        "complete": true,
+        "calls": 6,
+        "prompt": 42167,
+        "completion": 978,
+        "cost": 0.00204488,
+        "wall": 20.51,
+        "skill": "v0",
+        "tag": "REAL",
+        "evidence": "p1b-1",
+        "conversation": "32724198-bb3d-4993-bac8-a6dfb3b6c68a"
+      },
+      {
+        "id": "p1b-2",
+        "experiment": "V3-P1B",
+        "task": "cache-bugfix",
+        "condition": "C",
+        "hard": true,
+        "complete": true,
+        "calls": 5,
+        "prompt": 35201,
+        "completion": 722,
+        "cost": 0.00171764,
+        "wall": 26.39,
+        "skill": "v1",
+        "tag": "REAL",
+        "evidence": "p1b-2",
+        "conversation": "2c279086-3812-4f70-b944-1c2e63cdb7a9"
+      },
+      {
+        "id": "p1b-3",
+        "experiment": "V3-P1B",
+        "task": "csv-bugfix",
+        "condition": "A",
+        "hard": true,
+        "complete": true,
+        "calls": 6,
+        "prompt": 44436,
+        "completion": 1044,
+        "cost": 0.0022403,
+        "wall": 24.82,
+        "skill": "none",
+        "tag": "REAL",
+        "evidence": "p1b-3",
+        "conversation": "d7f21a69-28df-4dda-a541-e9e803d42b0f"
+      },
+      {
+        "id": "p1b-4",
+        "experiment": "V3-P1B",
+        "task": "csv-bugfix",
+        "condition": "B",
+        "hard": true,
+        "complete": true,
+        "calls": 5,
+        "prompt": 34148,
+        "completion": 759,
+        "cost": 0.00155904,
+        "wall": 21.31,
+        "skill": "v0",
+        "tag": "REAL",
+        "evidence": "p1b-4",
+        "conversation": "04d75a7f-6e78-4ede-bd2e-cca4029c1880"
+      },
+      {
+        "id": "p1b-5",
+        "experiment": "V3-P1B",
+        "task": "csv-bugfix",
+        "condition": "C",
+        "hard": true,
+        "complete": true,
+        "calls": 5,
+        "prompt": 35327,
+        "completion": 759,
+        "cost": 0.00172458,
+        "wall": 19.66,
+        "skill": "v1",
+        "tag": "REAL",
+        "evidence": "p1b-5",
+        "conversation": "5fdebd7b-5704-4717-8d0f-b72d2d0e7149"
+      },
+      {
+        "id": "T-A",
+        "experiment": "V3-P2B",
+        "task": "ledger-bugfix",
+        "condition": "T-A",
+        "hard": true,
+        "complete": false,
+        "calls": 12,
+        "prompt": 122875,
+        "completion": 3923,
+        "cost": 0.00721208,
+        "wall": 39.07,
+        "skill": "none",
+        "tag": "REAL",
+        "evidence": "p2b-T-A",
+        "conversation": "aea2a4fa-5b0e-4d0b-918b-96baee10d3da"
+      },
+      {
+        "id": "T-B",
+        "experiment": "V3-P2B",
+        "task": "ledger-bugfix",
+        "condition": "T-B",
+        "hard": true,
+        "complete": false,
+        "calls": 12,
+        "prompt": 116352,
+        "completion": 3119,
+        "cost": 0.00594619,
+        "wall": 31.96,
+        "skill": "v1",
+        "tag": "REAL",
+        "evidence": "p2b-T-B",
+        "conversation": "c020ab51-725f-413d-a01b-870655e69348"
+      },
+      {
+        "id": "V-B-1",
+        "experiment": "V3-P2C",
+        "task": "scheduler-bugfix",
+        "condition": "v1",
+        "hard": true,
+        "complete": true,
+        "calls": 6,
+        "prompt": 51653,
+        "completion": 1685,
+        "cost": 0.00366932,
+        "wall": null,
+        "skill": "v1",
+        "tag": "REAL",
+        "evidence": "p2c-V-B-1",
+        "conversation": "318fc92e-6496-40bd-9bb7-c98c92be6ab5"
+      },
+      {
+        "id": "V-C-1",
+        "experiment": "V3-P2C",
+        "task": "scheduler-bugfix",
+        "condition": "v2",
+        "hard": true,
+        "complete": true,
+        "calls": 5,
+        "prompt": 40788,
+        "completion": 1170,
+        "cost": 0.00253896,
+        "wall": null,
+        "skill": "v2-candidate",
+        "tag": "REAL",
+        "evidence": "p2c-V-C-1",
+        "conversation": "bf6a4847-cedc-48cf-9a8f-4a855b85437b"
+      },
+      {
+        "id": "V-C-2",
+        "experiment": "V3-P2C",
+        "task": "scheduler-bugfix",
+        "condition": "v2",
+        "hard": true,
+        "complete": true,
+        "calls": 5,
+        "prompt": 40730,
+        "completion": 1174,
+        "cost": 0.00252636,
+        "wall": null,
+        "skill": "v2-candidate",
+        "tag": "REAL",
+        "evidence": "p2c-V-C-2",
+        "conversation": "3712957d-9637-4add-a074-1cad95459355"
+      },
+      {
+        "id": "V-B-2",
+        "experiment": "V3-P2C",
+        "task": "scheduler-bugfix",
+        "condition": "v1",
+        "hard": true,
+        "complete": true,
+        "calls": 7,
+        "prompt": 62313,
+        "completion": 1730,
+        "cost": 0.00368497,
+        "wall": null,
+        "skill": "v1",
+        "tag": "REAL",
+        "evidence": "p2c-V-B-2",
+        "conversation": "48483dec-d28d-4248-a44e-408faeb97de7"
+      },
+      {
+        "id": "p2c-opt",
+        "experiment": "V3-P2C",
+        "task": "scheduler-bugfix",
+        "condition": "optimizer reflection",
+        "hard": null,
+        "complete": null,
+        "calls": 1,
+        "prompt": 864,
+        "completion": 193,
+        "cost": 0.0004908,
+        "wall": 8.89,
+        "skill": "v1 \u2192 candidate",
+        "tag": "REAL",
+        "evidence": "v3p2c-opt",
+        "conversation": null
+      },
+      {
+        "id": "v2p0-rework",
+        "experiment": "V2-P0",
+        "task": "warehouse-rework",
+        "condition": "fake rework",
+        "hard": true,
+        "complete": true,
+        "calls": 0,
+        "prompt": 0,
+        "completion": 0,
+        "cost": 0.0,
+        "wall": 0.6,
+        "skill": "\u2014",
+        "tag": "MOCK",
+        "evidence": "v2p0",
+        "conversation": null
+      }
+    ],
+    "notes": [
+      "V3-P1B: no correctness difference between no-skill, v0, and v1 \u2014 2/2 all arms.",
+      "V3-P2B: code correctness 2/2, normal completion 0/2 \u2014 both runs hit max_iterations.",
+      "V3-P2C: v1 and v2 both hard/complete 2/2; candidate rejected. Observed (not proven) efficiency: -23.1% calls, -28.6% tokens, -31.1% cost.",
+      "Do not compare V1/V2 scores across different tasks as a multi-agent benefit."
+    ],
+    "legend": {
+      "REAL": "paid DeepSeek or real local execution",
+      "MOCK": "Fake Upstream / MockBackend, not a capability result"
+    }
+  }
+}
